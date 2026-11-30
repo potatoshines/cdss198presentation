@@ -2,85 +2,1048 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Khanh | Research 001</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Part 2 of our CDSS 198 final presentation: how our research team formed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <style>
-/* Khanh's page. Everything for this tab lives in this file, so edit freely. */
-:root{--accent:#e5447f;--ink:#1c2230;--muted:#5f6b80;--bg:#ffffff;--bg2:#f3f6fb}
-*{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:48px clamp(20px,7vw,110px)}
-.slide:nth-child(even){background:var(--bg2)}
-.inner{width:100%;max-width:1100px;margin:0 auto}
-.two{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);align-items:center}
-h1{font-size:clamp(4rem,14vw,10rem);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--accent)}
-h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.08}
-.lede{margin-top:16px;color:var(--muted);font-size:1.1rem;max-width:44ch}
-blockquote{border-left:4px solid var(--accent);padding-left:20px;font-size:1.3rem;font-weight:500;line-height:1.45}
-ul{margin-top:24px;padding-left:20px;display:grid;gap:10px;color:var(--muted)}
-ul li::marker{color:var(--accent)}
-@media (max-width:760px){html{scroll-snap-type:y proximity}.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* =====================================================================
+   Khanh's page (Part 2: How our research team formed).
+   Everything for this tab lives in this one file. It runs inside the
+   site's iframe, so nothing here can touch the other pages.
+   Keys: ↓ / → / PageDown / Space = next slide, ↑ / ← / PageUp = back,
+         N = speaker notes.
+   ===================================================================== */
+:root{
+  --accent:#e5447f; --accent-2:#ff7aa8; --violet:#8b6cff;
+  --shin:#2f7df6; --khanh:#e5447f; --aaron:#12a98a; --wesley:#e08a00; --nhung:#7a56e0;
+  --ink:#f4f5fb; --muted:#a6acc0; --dim:#6d7389;
+  --bg:#05050b; --panel:rgba(14,14,28,.55); --line:rgba(255,255,255,.10);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --mx:50%; --my:50%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--bg)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:focus{outline:none}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- fixed layers ---------- */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;opacity:0;transition:opacity 1.6s var(--ease)}
+.gl-on #gl{opacity:1}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,5,11,.82) 0%,rgba(5,5,11,.55) 32%,rgba(5,5,11,0) 58%),
+             radial-gradient(120% 90% at 50% 120%,rgba(5,5,11,.7),transparent 60%)}
+.spot{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(600px circle at var(--mx) var(--my),rgba(229,68,127,.10),transparent 60%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#labels{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#fff;
+  padding:6px 10px 6px 8px;border-radius:999px;background:rgba(8,8,18,.55);border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;gap:7px;will-change:transform,opacity}
+.lbl i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.lbl.big{font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;color:var(--c,#fff)}
+.lite .lbl{background:rgba(8,8,18,.8)}
+
+/* ---------- progress UI ---------- */
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:6;transform-origin:0 50%;transform:scaleX(var(--prog,0));
+  background:linear-gradient(90deg,var(--shin),var(--khanh),var(--aaron),var(--wesley),var(--nhung))}
+.dots{position:fixed;right:clamp(14px,2.2vw,30px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);position:relative;transition:all .5s var(--ease)}
+.dots button::after{content:attr(data-t);position:absolute;right:22px;top:50%;transform:translate(6px,-50%);opacity:0;white-space:nowrap;
+  font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:all .35s var(--ease);pointer-events:none}
+.dots button:hover::after,.dots button:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.dots button.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(229,68,127,.18),0 0 18px var(--accent);height:26px;border-radius:6px}
+.dots button:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
+.count{position:fixed;left:clamp(20px,5vw,72px);bottom:clamp(16px,3vh,30px);z-index:6;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--dim)}
+.count b{color:var(--ink);font-weight:700}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--muted);
+  display:flex;align-items:center;gap:10px;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hint .mouse{width:18px;height:28px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;position:relative}
+.hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--accent);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+.hint.gone{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+
+/* ---------- slides ---------- */
+main{position:relative;z-index:4}
+.slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;position:relative;
+  padding:64px clamp(22px,6vw,96px) 72px}
+.copy{width:min(560px,48vw);position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2)}
+.kicker::before{content:"";width:28px;height:1.5px;background:currentColor;box-shadow:0 0 10px currentColor}
+.ghost{position:absolute;left:-.06em;top:-.62em;z-index:-1;font:900 clamp(7rem,15vw,13rem)/1 Inter,sans-serif;letter-spacing:-.06em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+/* hero: the topic is the title; Khanh's name stays small in the rail */
+.hero .copy{width:min(760px,58vw)}
+.num{position:absolute;left:-.04em;top:-.55em;z-index:-1;width:clamp(240px,30vw,470px);height:auto;overflow:visible;pointer-events:none}
+.num text{font:900 380px/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;fill:url(#numFill);stroke:url(#numStroke);stroke-width:2.2;
+  stroke-dasharray:1900;stroke-dashoffset:1900;fill-opacity:0;stroke-opacity:.85;
+  transition:stroke-dashoffset 2.6s cubic-bezier(.65,0,.25,1) .15s,fill-opacity 1.6s var(--ease) 2.2s,stroke-opacity 1.6s var(--ease) 2.2s}
+.slide.in .num text{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:.34}
+.title{font-size:clamp(2.7rem,5.5vw,5.6rem);font-weight:900;letter-spacing:-.05em;line-height:.94;margin:22px 0 0;color:#fff}
+.title .ln{display:block;overflow:hidden;padding:0 .06em .1em 0;margin-bottom:-.1em}
+.title .ln>span{display:inline-block;transform:translate3d(0,108%,0) rotate(4deg);transform-origin:0 100%;
+  transition:transform 1.25s var(--ease);transition-delay:calc(.25s + var(--k) * .13s)}
+.slide.in .title .ln>span{transform:none}
+.title .grad{background:linear-gradient(100deg,#ffd1e1 0%,var(--accent-2) 25%,var(--accent) 50%,var(--violet) 75%,#ffd1e1 100%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+.title .grad-wrap{position:relative}
+.title .grad-wrap::after{content:"";position:absolute;left:0;right:.2em;bottom:-.01em;height:.065em;border-radius:1em;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--violet));box-shadow:0 0 18px rgba(229,68,127,.7);transition:transform 1.2s var(--ease) 1.15s}
+.slide.in .title .grad-wrap::after{transform:scaleX(1)}
+@keyframes sheen{to{background-position:-200% 0}}
+.hero .lede{margin-top:20px}
+
+/* presentation rail: where this part sits in the five-part talk */
+.railbox{margin-top:30px;max-width:600px}
+.railbox>small{display:block;font:700 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.rail{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.rail::before{content:"";position:absolute;left:5px;right:calc(20% - 5px);top:5px;height:1.5px;background:rgba(255,255,255,.12)}
+.rail::after{content:"";position:absolute;left:5px;width:calc(20% + 0px);top:5px;height:1.5px;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--shin),var(--khanh));box-shadow:0 0 10px var(--khanh);transition:transform 1.2s var(--ease) 1.3s}
+.slide.in .rail::after{transform:scaleX(1)}
+.rail li{position:relative;padding-top:20px;font:600 13px/1.2 Inter,system-ui,sans-serif;color:var(--dim)}
+.rail li i{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--c);z-index:1}
+.rail li b{display:block;font:700 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--dim);margin-bottom:5px}
+.rail li.now{color:#fff}
+.rail li.now b{color:var(--accent-2)}
+.rail li.now i{background:var(--c);box-shadow:0 0 0 4px rgba(229,68,127,.22),0 0 16px var(--c);animation:beat 2.4s var(--ease) infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 4px rgba(229,68,127,.22),0 0 16px var(--c)}50%{box-shadow:0 0 0 9px rgba(229,68,127,0),0 0 22px var(--c)}}
+h2{font-size:clamp(2.1rem,4.3vw,3.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin-top:16px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:700;letter-spacing:-.02em;color:#fff}
+.lede{margin-top:18px;font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--muted);max-width:46ch}
+.lede strong{color:#fff;font-weight:600}
+
+/* glass card */
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:0 20px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,12,26,.86)}
+
+/* agenda (slide 1) */
+.agenda{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.agenda li{list-style:none;padding:12px 14px;display:flex;gap:12px;align-items:baseline;font-size:.95rem;color:#dfe2ee}
+.agenda li span{font:700 11px/1 "JetBrains Mono",monospace;color:var(--accent-2);letter-spacing:.1em}
+
+/* team cards (slide 2) */
+.team{margin-top:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:580px;perspective:900px}
+.card{padding:18px 12px 16px;text-align:center;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s}
+.card:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.av{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 Inter,sans-serif;color:#fff;
+  background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 50%,#000));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 30px color-mix(in srgb,var(--c) 55%,transparent);transform:translateZ(30px)}
+.card b{display:block;font-weight:700;font-size:1rem;transform:translateZ(20px)}
+.card small{display:block;margin-top:2px;font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+/* flow (slide 3) */
+.flow{margin-top:30px;display:flex;flex-direction:column;gap:0;max-width:500px}
+.node{display:flex;gap:16px;align-items:center;padding:14px 16px}
+.node .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(229,68,127,.12);border:1px solid rgba(229,68,127,.35);color:var(--accent-2)}
+.node .ic svg{width:20px;height:20px}
+.node p{font-size:.98rem;color:#e7e9f3;line-height:1.4}
+.node p small{display:block;font:600 10.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.link{height:26px;margin-left:36px;width:2px;background:repeating-linear-gradient(180deg,var(--accent) 0 5px,transparent 5px 10px);background-size:2px 20px;animation:flow 1s linear infinite;opacity:.8}
+@keyframes flow{to{background-position:0 20px}}
+
+/* timeline (slide 4) */
+.tl{margin-top:30px;position:relative;padding-left:34px;max-width:520px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.08);border-radius:2px}
+.tl .fill{position:absolute;left:9px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--shin),var(--khanh),var(--aaron),var(--wesley),var(--nhung));
+  transform-origin:top;transform:scaleY(0);transition:transform 1.8s var(--ease) .3s;box-shadow:0 0 14px rgba(229,68,127,.6)}
+.slide.in .tl .fill{transform:scaleY(1)}
+.step{position:relative;padding:4px 0 22px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-31px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(229,68,127,.15),0 0 16px var(--accent)}
+.step h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+.step h3 span{font:700 11px/1 "JetBrains Mono",monospace;color:var(--accent-2);letter-spacing:.12em;margin-right:10px}
+.step p{margin-top:4px;color:var(--muted);font-size:.98rem;line-height:1.5}
+
+/* challenge (slide 5) */
+.quote{margin-top:28px;padding:22px 24px 22px 26px;position:relative;font-size:clamp(1.1rem,1.6vw,1.32rem);font-weight:500;line-height:1.45;color:#fff;max-width:520px}
+.quote::before{content:"\201C";position:absolute;left:14px;top:-26px;font:900 84px/1 Georgia,serif;color:var(--accent);text-shadow:0 0 24px var(--accent)}
+.quote::after{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--accent-2),var(--violet))}
+.pills{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-width:520px}
+.pill{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;font-size:.96rem;color:#dfe2ee;line-height:1.45}
+.pill i{flex:0 0 8px;height:8px;margin-top:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+
+/* outro (slide 6) */
+.big3{margin-top:14px;font-size:clamp(2.4rem,5.6vw,4.9rem);font-weight:900;letter-spacing:-.045em;line-height:1.02}
+.big3 span{display:block}
+.big3 span:nth-child(1){color:#fff}
+.big3 span:nth-child(2){color:#ffd1e1}
+.big3 span:nth-child(3){background:linear-gradient(90deg,var(--accent-2),var(--accent) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(229,68,127,.45))}
+.next{margin-top:34px;display:inline-flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;border-radius:999px;font-weight:600;color:#fff;text-decoration:none}
+.next .arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--aaron);box-shadow:0 0 24px var(--aaron);transition:transform .5s var(--ease)}
+.next:hover .arrow{transform:translateX(4px)}
+.next small{font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:4px}
+
+/* ---------- reveal choreography ---------- */
+.rv{opacity:0;transform:translate3d(0,28px,0);filter:blur(10px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+.slide.in .rv{opacity:1;transform:none;filter:none}
+.split .w{display:inline-block;white-space:nowrap}
+.split .ch{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) rotateX(-80deg);transform-origin:50% 100%;
+  transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i) * 22ms + var(--d,0s))}
+.split{perspective:700px}
+.slide.in .split .ch{opacity:1;transform:none}
+
+/* ---------- speaker notes (press N) ---------- */
+#notes{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:9;width:min(760px,calc(100vw - 32px));padding:18px 22px 16px;opacity:0;pointer-events:none;
+  transition:opacity .4s var(--ease),transform .5s var(--ease);background:rgba(8,8,18,.93);border:1px solid rgba(229,68,127,.35);border-radius:16px}
+#notes.open{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#notes h4{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px;display:flex;justify-content:space-between}
+#notes p{font-size:1.05rem;line-height:1.55;color:#eef0f7}
+
+/* ---------- fallback when WebGL can't start ---------- */
+.no-gl body{background:
+  radial-gradient(40vw 40vw at 78% 30%,rgba(229,68,127,.28),transparent 60%),
+  radial-gradient(35vw 35vw at 70% 75%,rgba(139,108,255,.22),transparent 60%),
+  radial-gradient(30vw 30vw at 92% 55%,rgba(47,125,246,.18),transparent 60%),var(--bg);background-attachment:fixed}
+.no-gl .orbs{display:block}
+.orbs{display:none;position:fixed;right:12vw;top:50%;width:30vw;height:30vw;max-width:420px;max-height:420px;transform:translateY(-50%);z-index:1;pointer-events:none;animation:spin 24s linear infinite}
+.orbs i{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 30px 6px var(--c)}
+.orbs i{transform:translate(-50%,-50%)}
+.orbs i:nth-child(1){left:50%;top:0}.orbs i:nth-child(2){left:97.6%;top:34.5%}.orbs i:nth-child(3){left:79.4%;top:90.5%}.orbs i:nth-child(4){left:20.6%;top:90.5%}.orbs i:nth-child(5){left:2.4%;top:34.5%}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){.copy{width:min(560px,60vw)}}
+@media (max-width:760px){
+  html{scroll-snap-type:y proximity}
+  .slide{align-items:flex-end;padding:56px 34px 64px 20px}
+  .copy{width:100%}
+  .veil{background:linear-gradient(180deg,rgba(5,5,11,0) 0%,rgba(5,5,11,0) 30%,rgba(5,5,11,.86) 62%,rgba(5,5,11,.96) 100%)}
+  .dots{right:10px;gap:10px}.dots button{width:8px;height:8px}.dots button.on{height:20px}
+  .team{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:22px}
+  .card{padding:11px 2px 10px;border-radius:14px}
+  .av{width:34px;height:34px;font-size:14px;margin-bottom:7px}
+  .card b{font-size:.78rem}
+  .card small{font-size:8.5px;letter-spacing:.06em}
+  .lbl{font-size:11.5px;padding:5px 8px 5px 7px}
+  .lbl.big{font-size:9.5px;letter-spacing:.08em;padding:5px 8px}
+  .hero .copy{width:100%}
+  .agenda{grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .agenda li{padding:9px 10px;font-size:.82rem;gap:8px}
+  .num{display:none}
+  .title{font-size:clamp(2.3rem,11vw,3.2rem);margin-top:16px}
+  .hero .lede{margin-top:14px;font-size:.98rem}
+  .railbox{margin-top:22px}
+  .rail li{font-size:11.5px}
+  .rail li b{font-size:9px}
+  .ghost{font-size:6.5rem;top:-.5em}
+  .count{display:none}
+  .orbs{right:50%;top:26%;transform:translate(50%,-50%);width:60vw;height:60vw}
+  @keyframes spin{to{transform:translate(50%,-50%) rotate(360deg)}}
+}
+@media (max-height:700px) and (min-width:761px){
+  .slide{padding-top:40px;padding-bottom:48px}
+  .team,.agenda,.flow,.tl,.quote,.railbox{margin-top:20px}
+  .hero .lede{margin-top:12px}
+  .node{padding:10px 14px}.link{height:16px}
+  .step{padding-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .grain,.hint .mouse::after,.link,.title .grad,.rail li.now i{animation:none}
+  .rv,.split .ch{transform:none;filter:none;transition:opacity .4s ease;transition-delay:0s}
+  .title .ln>span,.title .grad-wrap::after,.rail::after{transition:none;transform:none}
+  .num text{transition:none;stroke-dashoffset:0;fill-opacity:1;stroke-opacity:.34}
+  .tl .fill{transition:none;transform:none}
+  .orbs{animation:none}
+}
 </style>
 </head>
-<body>
+<body tabindex="-1">
 
-<section class="slide">
-  <div class="inner">
-    <h1>Khanh</h1>
-    <p class="lede">Write one line about yourself and your role in the group.</p>
-  </div>
-</section>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="orbs" aria-hidden="true"><i style="--c:var(--shin)"></i><i style="--c:var(--khanh)"></i><i style="--c:var(--aaron)"></i><i style="--c:var(--wesley)"></i><i style="--c:var(--nhung)"></i></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true">
+  <div class="lbl" data-lbl="t0" style="--c:var(--shin)"><i></i>Shin</div>
+  <div class="lbl" data-lbl="t1" style="--c:var(--khanh)"><i></i>Khanh</div>
+  <div class="lbl" data-lbl="t2" style="--c:var(--aaron)"><i></i>Aaron</div>
+  <div class="lbl" data-lbl="t3" style="--c:var(--wesley)"><i></i>Wesley</div>
+  <div class="lbl" data-lbl="t4" style="--c:var(--nhung)"><i></i>Nhung</div>
+  <div class="lbl big" data-lbl="cloud" style="--c:#b9c4ff">Graduate students' research</div>
+  <div class="lbl big" data-lbl="curious" style="--c:var(--accent-2)">What we were curious about</div>
+  <div class="lbl big" data-lbl="vennA" style="--c:var(--accent-2)">Our curiosity</div>
+  <div class="lbl big" data-lbl="vennB" style="--c:#8fb2ff">Mentor's expertise</div>
+  <div class="lbl big" data-lbl="prop" style="--c:#fff">Our proposal</div>
+</div>
+<div class="bar" aria-hidden="true"></div>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How this class helped us form our group</h2>
-      <p class="lede">How did we go from strangers to a team?</p>
-    </div>
-    <div>
-      <blockquote>Replace this with a moment from the first weeks of class that stuck with you.</blockquote>
-      <ul>
-        <li>What in class brought us together?</li>
-        <li>What did each person bring to the group?</li>
+<nav class="dots" aria-label="Slides"></nav>
+<div class="count" aria-hidden="true"><b id="cnum">01</b> / <span id="ctot">06</span></div>
+<div class="hint" id="hint" aria-hidden="true"><span class="mouse"></span><span id="hintText">SCROLL OR PRESS ↓</span></div>
+
+<main id="deck">
+
+  <!-- 1. Title: the topic leads; the presenter's name stays small in the rail -->
+  <section class="slide hero" data-title="Intro"
+    data-notes="Hi, I'm Khanh. I'll talk about how our research team formed.">
+    <div class="copy">
+      <svg class="num" viewBox="0 -40 500 400" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="numStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1e1"/><stop offset=".45" stop-color="#e5447f"/><stop offset="1" stop-color="#8b6cff"/></linearGradient>
+          <linearGradient id="numFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5447f" stop-opacity=".16"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <text x="4" y="300">02</text>
+      </svg>
+      <span class="kicker rv" data-scramble>CDSS 198 · Part 2 of 5</span>
+      <h1 class="title" aria-label="How our research team formed">
+        <span class="ln" aria-hidden="true"><span style="--k:0">How our</span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:1" class="grad-wrap"><span class="grad">research team</span></span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:2">formed.</span></span>
+      </h1>
+      <ul class="agenda">
+        <li class="glass rv" style="--d:.95s"><span>01</span>How the five of us met</li>
+        <li class="glass rv" style="--d:1.05s"><span>02</span>Where the idea came from</li>
+        <li class="glass rv" style="--d:1.15s"><span>03</span>Finding our topic</li>
+        <li class="glass rv" style="--d:1.25s"><span>04</span>Our biggest challenge</li>
       </ul>
+      <div class="railbox rv" style="--d:1.2s">
+        <small>Our presentation</small>
+        <ol class="rail" aria-label="Presentation order">
+          <li style="--c:var(--shin)"><i></i><b>01</b>Shin</li>
+          <li class="now" style="--c:var(--khanh)" aria-current="step"><i></i><b>02 · NOW</b>Khanh</li>
+          <li style="--c:var(--aaron)"><i></i><b>03</b>Aaron</li>
+          <li style="--c:var(--wesley)"><i></i><b>04</b>Wesley</li>
+          <li style="--c:var(--nhung)"><i></i><b>05</b>Nhung</li>
+        </ol>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How lecture topics taught us about research</h2>
-      <p class="lede">Pick one topic and explain what it changed for you.</p>
+  <!-- 2. How we met -->
+  <section class="slide" data-title="How we met"
+    data-notes="Our research team formed right here, in CDSS 198. All five of us learned about Research 001 in this class, formed a team, and got started on it.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">01</span>
+      <span class="kicker rv" data-scramble>01 · How we met</span>
+      <h2 class="split">It started right here, in CDSS 198.</h2>
+      <p class="lede rv" style="--d:.35s">All five of us learned about <strong>Research 001</strong> in this class, formed a team, and got started.</p>
+      <div class="team">
+        <div class="card glass tilt rv" style="--c:var(--shin);--d:.5s"><div class="av">S</div><b>Shin</b><small>Team</small></div>
+        <div class="card glass tilt rv" style="--c:var(--aaron);--d:.6s"><div class="av">A</div><b>Aaron</b><small>Team</small></div>
+        <div class="card glass tilt rv" style="--c:var(--wesley);--d:.7s"><div class="av">W</div><b>Wesley</b><small>Team</small></div>
+        <div class="card glass tilt rv" style="--c:var(--nhung);--d:.8s"><div class="av">N</div><b>Nhung</b><small>Team</small></div>
+        <div class="card glass tilt rv" style="--c:var(--khanh);--d:.9s"><div class="av">K</div><b>Khanh</b><small>That's me</small></div>
+      </div>
     </div>
-    <div>
-      <blockquote>Your favorite takeaway from lecture, in one sentence.</blockquote>
-      <ul>
-        <li>The topic and why it caught your attention</li>
-        <li>An example from our own project</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>Interesting perspectives</h2>
-      <p class="lede">Something you learned from a teammate, a reading, or a surprising source.</p>
+  <!-- 3. The spark -->
+  <section class="slide" data-title="The spark"
+    data-notes="Shin, Aaron, and Wesley went to the research event and talked with all of the graduate students there about their research. After that, we decided we wanted to work on research together.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">02</span>
+      <span class="kicker rv" data-scramble>02 · Where the idea came from</span>
+      <h2 class="split">The spark: <em>the event</em></h2>
+      <div class="flow">
+        <div class="node glass rv" style="--d:.35s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+          <p><small>The event</small>Shin, Aaron, and Wesley went to the research event.</p>
+        </div>
+        <div class="link rv" style="--d:.5s"></div>
+        <div class="node glass rv" style="--d:.6s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <p><small>The conversations</small>They talked with all of the graduate students there about their research.</p>
+        </div>
+        <div class="link rv" style="--d:.75s"></div>
+        <div class="node glass rv" style="--d:.85s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <p><small>The decision</small>We decided we wanted to work on research together.</p>
+        </div>
+      </div>
     </div>
-    <div>
-      <blockquote>A perspective that changed your mind or surprised you.</blockquote>
-      <ul>
-        <li>Who or what it came from</li>
-        <li>Why it matters for doing research well</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
+  <!-- 4. Finding the topic -->
+  <section class="slide" data-title="Finding our topic"
+    data-notes="So we sat down together and went through all of the research the graduate students at the event were doing. Each of us shared what we were curious about, we gathered the ideas we all wanted to explore, and then we wrote our proposal.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">03</span>
+      <span class="kicker rv" data-scramble>03 · Finding our topic</span>
+      <h2 class="split">From many ideas to one proposal.</h2>
+      <div class="tl">
+        <div class="fill"></div>
+        <div class="step rv" style="--d:.45s"><h3><span>STEP 1</span>We sat down together</h3><p>We went through all of the research the graduate students at the event were doing.</p></div>
+        <div class="step rv" style="--d:.8s"><h3><span>STEP 2</span>We followed our curiosity</h3><p>Each of us shared what we were curious about, and we gathered the ideas we all wanted to explore.</p></div>
+        <div class="step rv" style="--d:1.15s"><h3><span>STEP 3</span>We wrote the proposal</h3><p>We turned those shared interests into our Research 001 proposal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Challenge -->
+  <section class="slide" data-title="The challenge"
+    data-notes="Our biggest challenge was that we weren't sure which topics the graduate students were experts in. We didn't want to choose a topic our mentor had no experience with, because then he couldn't really help us much.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">04</span>
+      <span class="kicker rv" data-scramble>04 · Our biggest challenge</span>
+      <h2 class="split">Matching our idea to our <em>mentor</em>.</h2>
+      <blockquote class="quote glass rv" style="--d:.4s">We didn't want a topic our mentor had no experience with, because then he couldn't really help us.</blockquote>
+      <div class="pills">
+        <div class="pill glass rv" style="--c:var(--accent-2);--d:.6s"><i></i>We weren't sure which topics each graduate student was an expert in.</div>
+        <div class="pill glass rv" style="--c:#8fb2ff;--d:.75s"><i></i>Without experience in the topic, a mentor can't really help much.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Outro -->
+  <section class="slide" data-title="Wrap-up"
+    data-notes="And that's how five classmates became one research team with one proposal. Now I'll pass it to Aaron.">
+    <div class="copy">
+      <span class="kicker rv" data-scramble>In short</span>
+      <p class="big3"><span class="rv" style="--d:.2s">Five classmates.</span><span class="rv" style="--d:.45s">One team.</span><span class="rv" style="--d:.7s">One proposal.</span></p>
+      <a class="next glass rv" style="--d:1s" href="../#aaron" target="_top"><span><small>Up next</small>Aaron</span><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+</main>
+
+<aside id="notes" aria-live="polite"><h4><span>Speaker notes</span><span>N to hide</span></h4><p id="notesText"></p></aside>
+
+<!-- ===================== deck logic (no 3D; always runs) ===================== -->
+<script>
+(function(){
+  const root = document.documentElement;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const deck = window.__deck = { p:0, active:0, n:slides.length, mx:0, my:0 };
+
+  /* split headings into characters for the 3D flip-in */
+  document.querySelectorAll('.split').forEach(el => {
+    let i = 0;
+    const walk = (node, out) => {
+      node.childNodes.forEach(c => {
+        if (c.nodeType === 3) {
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { out.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            for (const ch of part) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--i', i++); w.appendChild(s); }
+            out.appendChild(w);
+          });
+        } else if (c.nodeType === 1) {
+          const clone = c.cloneNode(false); walk(c, clone); out.appendChild(clone);
+        }
+      });
+    };
+    const frag = document.createElement('span');
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
+    walk(el, frag);
+    frag.setAttribute('aria-hidden','true');
+    el.textContent = ''; el.appendChild(frag);
+  });
+
+  /* em inside split: gradient text must sit on each character */
+  document.querySelectorAll('.split em .ch').forEach(ch => {
+    ch.style.background = 'linear-gradient(90deg,#ff7aa8,#e5447f)';
+    ch.style.webkitBackgroundClip = 'text'; ch.style.backgroundClip = 'text'; ch.style.color = 'transparent';
+  });
+
+  /* decode effect for the small labels */
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/';
+  function scramble(el){
+    if (reduce) return;
+    const final = el.dataset.final || (el.dataset.final = el.textContent);
+    const start = performance.now(), dur = 900;
+    (function tick(now){
+      const k = Math.min(1, (now - start) / dur);
+      const reveal = Math.floor(k * final.length);
+      let s = '';
+      for (let i = 0; i < final.length; i++) {
+        const c = final[i];
+        s += (i < reveal || c === ' ' || c === '·') ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = s;
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = final;
+    })(start);
+  }
+
+  /* dots + counter */
+  const dots = document.querySelector('.dots');
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('ctot').textContent = pad(slides.length);
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.t = s.dataset.title || ('Slide ' + (i+1));
+    b.setAttribute('aria-label', 'Go to slide ' + (i+1) + ': ' + b.dataset.t);
+    b.addEventListener('click', () => go(i));
+    dots.appendChild(b);
+  });
+  const dotEls = Array.from(dots.children);
+  const notes = document.getElementById('notes'), notesText = document.getElementById('notesText');
+  const cnum = document.getElementById('cnum');
+
+  function setActive(i){
+    deck.active = i;
+    dotEls.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
+    cnum.textContent = pad(i + 1);
+    notesText.textContent = slides[i].dataset.notes || '';
+  }
+
+  /* reveal on enter */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        const s = e.target;
+        if (!s.classList.contains('in')) {
+          s.classList.add('in');
+          s.querySelectorAll('[data-scramble]').forEach(scramble);
+        }
+        setActive(slides.indexOf(s));
+      }
+    });
+  }, { threshold:[0, .5, .75] });
+  slides.forEach(s => io.observe(s));
+
+  /* continuous scroll progress (0 .. slides-1) for the 3D scene */
+  let ticking = false;
+  const hint = document.getElementById('hint');
+  if (matchMedia('(pointer: coarse)').matches) document.getElementById('hintText').textContent = 'SWIPE UP';
+  function measure(){
+    ticking = false;
+    const y = window.scrollY;
+    let i = 0;
+    while (i < slides.length - 1 && slides[i+1].offsetTop <= y + 1) i++;
+    let f = 0;
+    if (i < slides.length - 1) {
+      const a = slides[i].offsetTop, b = slides[i+1].offsetTop;
+      f = Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a)));
+    }
+    deck.p = i + f;
+    root.style.setProperty('--prog', (deck.p / (slides.length - 1)).toFixed(4));
+    if (y > 20) hint.classList.add('gone');
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive:true });
+  addEventListener('resize', measure);
+  measure();
+
+  /* keyboard + presenter clicker */
+  let target = 0, lockUntil = 0;
+  function go(i){
+    target = Math.max(0, Math.min(slides.length - 1, i));
+    lockUntil = performance.now() + 450;
+    slides[target].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+  }
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'n' || k === 'N') { notes.classList.toggle('open'); return; }
+    const next = ['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(k);
+    const prev = ['ArrowUp','ArrowLeft','PageUp','Backspace'].includes(k);
+    if (!next && !prev && k !== 'Home' && k !== 'End') return;
+    e.preventDefault();
+    if (performance.now() < lockUntil && (next || prev)) { /* allow fast clicks to queue one step */ }
+    const base = performance.now() < lockUntil ? target : deck.active;
+    if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
+    else go(base + (next ? 1 : -1));
+  });
+
+  /* pointer: spotlight, parallax input for 3D, card tilt */
+  let pmx = 0, pmy = 0, praf = 0;
+  addEventListener('pointermove', e => {
+    pmx = e.clientX; pmy = e.clientY;
+    if (!praf) praf = requestAnimationFrame(() => {
+      praf = 0;
+      root.style.setProperty('--mx', pmx + 'px'); root.style.setProperty('--my', pmy + 'px');
+      deck.mx = (pmx / innerWidth) * 2 - 1; deck.my = (pmy / innerHeight) * 2 - 1;
+    });
+  }, { passive:true });
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.tilt').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg) translateZ(10px)`;
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  /* take keyboard focus so arrow keys / clicker work right after the tab opens */
+  addEventListener('load', () => { try { window.focus(); document.body.focus({ preventScroll:true }); } catch (_) {} });
+  addEventListener('pointerdown', () => { try { document.body.focus({ preventScroll:true }); } catch (_) {} });
+
+  /* if the 3D layer can't start (offline, old GPU), show the CSS fallback */
+  setTimeout(() => { if (!root.classList.contains('gl-on')) root.classList.add('no-gl'); }, 7000);
+})();
+</script>
+
+<!-- ===================== 3D scene (Three.js r160 + bloom) ===================== -->
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const root = document.documentElement;
+
+function main(){
+  const deck = window.__deck || { p:0, mx:0, my:0 };
+  const canvas = document.getElementById('gl');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width: 760px)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+
+  const probe = document.createElement('canvas');
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) { root.classList.add('no-gl'); return; }
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, alpha:false, powerPreference:'high-performance', stencil:false });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  let PR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.6);
+  renderer.setPixelRatio(PR);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05050b);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
+
+  /* ---------------- helpers ---------------- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = f => f * f * (3 - 2 * f);
+  const LAST = 5;
+  function seg(p){ const i = Math.min(LAST - 1, Math.floor(p)); return [i, smooth(clamp(p - i, 0, 1))]; }
+  function kf(arr, p){ const [i, f] = seg(p); return arr[i] + (arr[i + 1] - arr[i]) * f; }
+  const lin = hex => new THREE.Color(hex); // three converts sRGB hex -> linear
+
+  /* ---------------- nebula sky ---------------- */
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { uTime: { value: 0 }, uWarm: { value: 0 } },
+    vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `
+      uniform float uTime, uWarm; varying vec3 vDir;
+      float h(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float n(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
+        return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+      float fbm(vec3 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a * n(p); p *= 2.03; a *= .5; } return s; }
+      void main(){
+        vec3 d = normalize(vDir); float t = uTime * .012;
+        float a = fbm(d * 2.1 + vec3(t, 0., -t));
+        float b = fbm(d * 3.4 - vec3(0., t * 1.3, t) + a);
+        vec3 col = vec3(.010, .010, .026);
+        col += vec3(.85, .16, .40) * pow(smoothstep(.42, .95, a), 2.) * (.20 + .10 * uWarm);
+        col += vec3(.30, .20, .85) * pow(smoothstep(.40, .92, b), 2.) * .18;
+        col += vec3(.10, .28, .80) * smoothstep(.50, 1., a * b * 1.7) * .10;
+        gl_FragColor = vec4(col, 1.);
+      }`
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(160, 48, 32), skyMat);
+  scene.add(sky);
+
+  /* ---------------- glowing point material ---------------- */
+  function glowMaterial(twinkle){
+    return new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uVH: { value: 1 }, uTw: { value: twinkle }, uOpacity: { value: 1 } },
+      vertexShader: `
+        attribute float aSize; attribute vec3 aColor; attribute float aAlpha; attribute float aSeed;
+        uniform float uTime, uVH, uTw; varying vec3 vC; varying float vA;
+        void main(){
+          vec4 mv = modelViewMatrix * vec4(position, 1.);
+          gl_Position = projectionMatrix * mv;
+          float tw = 1. - uTw * .5 * (1. + sin(uTime * (.6 + aSeed * 1.7) + aSeed * 40.));
+          gl_PointSize = clamp(aSize * projectionMatrix[1][1] * uVH * .5 / max(-mv.z, .1), 0., 220.);
+          vC = aColor; vA = aAlpha * tw;
+        }`,
+      fragmentShader: `
+        uniform float uOpacity; varying vec3 vC; varying float vA;
+        void main(){
+          float d = length(gl_PointCoord - .5) * 2.;
+          float a = exp(-d * d * 5.) * (1. - smoothstep(.55, 1., d)) + (1. - smoothstep(0., .16, d)) * .9;
+          a *= vA * uOpacity;
+          if (a < .004) discard;
+          gl_FragColor = vec4(vC * a, a);
+        }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+  }
+  function pointsGeo(n){
+    const g = new THREE.BufferGeometry();
+    const mk = (name, size) => { const a = new THREE.BufferAttribute(new Float32Array(n * size), size); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a; };
+    return { g, pos: mk('position', 3), col: mk('aColor', 3), size: mk('aSize', 1), alpha: mk('aAlpha', 1), seed: mk('aSeed', 1) };
+  }
+  const glowMats = [];
+
+  /* ---------------- stars ---------------- */
+  const NS = small ? 1300 : 2600;
+  const stars = pointsGeo(NS);
+  for (let i = 0; i < NS; i++) {
+    const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = 35 + Math.random() * 90, s = Math.sqrt(1 - u * u);
+    stars.pos.setXYZ(i, r * s * Math.cos(th), r * u, r * s * Math.sin(th));
+    const tint = Math.random();
+    const c = tint < .12 ? [1, .55, .75] : tint < .25 ? [.6, .75, 1] : [1, 1, 1];
+    const k = .45 + Math.random() * .5;
+    stars.col.setXYZ(i, c[0] * k, c[1] * k, c[2] * k);
+    stars.size.setX(i, .12 + Math.pow(Math.random(), 3) * .55);
+    stars.alpha.setX(i, .35 + Math.random() * .65);
+    stars.seed.setX(i, Math.random());
+  }
+  const starMat = glowMaterial(1); glowMats.push(starMat);
+  const starPts = new THREE.Points(stars.g, starMat); starPts.frustumCulled = false;
+  scene.add(starPts);
+
+  /* ---------------- team ---------------- */
+  const TEAM = [
+    { name: 'Shin',   hex: '#2f7df6' },
+    { name: 'Khanh',  hex: '#e5447f' },
+    { name: 'Aaron',  hex: '#12a98a' },
+    { name: 'Wesley', hex: '#e08a00' },
+    { name: 'Nhung',  hex: '#7a56e0' }
+  ];
+  const NM = TEAM.length, STEP = Math.PI * 2 / NM;
+  const stays = k => k === 1 || k === 4; /* Khanh and Nhung did not go to the research event */
+  const teamGroup = new THREE.Group(); scene.add(teamGroup);
+  const coreGeo = new THREE.SphereGeometry(.24, 40, 20);
+  const ringGeo = new THREE.TorusGeometry(.5, .012, 8, 96);
+  TEAM.forEach((m, k) => {
+    m.color = lin(m.hex);
+    m.obj = new THREE.Group();
+    m.core = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({ color: m.color.clone().multiplyScalar(2.0) }));
+    m.ring1 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: m.color.clone().multiplyScalar(1.6), transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.ring2 = m.ring1.clone(); m.ring2.material = m.ring1.material.clone(); m.ring2.scale.setScalar(.72);
+    m.ring1.rotation.x = 1.1 + k * .3; m.ring2.rotation.y = .9 + k * .4;
+    m.obj.add(m.core, m.ring1, m.ring2);
+    m.pos = new THREE.Vector3(); m.tmpA = new THREE.Vector3(); m.tmpB = new THREE.Vector3();
+    teamGroup.add(m.obj);
+  });
+  const halo = pointsGeo(NM);
+  TEAM.forEach((m, k) => { halo.col.setXYZ(k, m.color.r * 2.2 + .04, m.color.g * 2.2 + .04, m.color.b * 2.2 + .04); halo.size.setX(k, 3.2); halo.alpha.setX(k, .8); halo.seed.setX(k, k / NM); });
+  const haloMat = glowMaterial(0); glowMats.push(haloMat);
+  const haloPts = new THREE.Points(halo.g, haloMat); haloPts.frustumCulled = false; scene.add(haloPts);
+
+  const scatter = [[-6.6, 3.3, -4], [5.4, -2.8, -1.5], [-3.8, -4.3, 2.4], [6.6, 4.3, -6], [.9, 5.3, -6.5]];
+  const visitDir = [new THREE.Vector3(.55, .6, .55).normalize(), null, new THREE.Vector3(.95, -.15, .3).normalize(), new THREE.Vector3(.4, -.75, .55).normalize()];
+  function stagePos(k, s, t, o){
+    switch (s) {
+      case 0: o.set(scatter[k][0] * scatterX + Math.sin(t * .4 + k) * .45, scatter[k][1] + Math.cos(t * .35 + k * 2) * .45, scatter[k][2]); break;
+      case 1: { const a = k * STEP + Math.PI / 2 + t * .12; o.set(Math.cos(a) * 2.2, Math.sin(a) * 1.8, Math.sin(t * .6 + k) * .6); break; }
+      case 2: if (k === 1) o.set(-1.6 + Math.sin(t * .5) * .2, -.3 + Math.cos(t * .4) * .15, 2.4);
+              else if (k === 4) o.set(-.2 + Math.cos(t * .45) * .2, -1.25 + Math.sin(t * .5) * .15, 2.1);
+              else { o.copy(visitDir[k]).multiplyScalar(5.2); if (scatterX < 1) o.y = Math.max(o.y, -1.1); o.y += Math.sin(t * .5 + k) * .25; } break; /* portrait: keep visitors above the text */
+      case 3: { const a = k * STEP + t * .25; o.set(Math.cos(a) * 2.4, -1.6 + Math.sin(t * .8 + k) * .12, Math.sin(a) * 2.4); break; }
+      case 4: { const a = k * STEP + t * .3; o.set(-2.6 + Math.cos(a) * .9, Math.sin(a) * .9, Math.sin(a * 1.3) * .45); break; }
+      default: { const a = k * STEP + t * .35; o.set(Math.cos(a) * 3.1, Math.sin(a * 2 + k) * .4, Math.sin(a) * 3.1); }
+    }
+    return o;
+  }
+
+  /* ---------------- research cloud (graduate students' projects) ---------------- */
+  const NT = small ? 72 : 112;
+  const topics = pointsGeo(NT);
+  const tBase = [], tPos = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let j = 0; j < NT; j++) {
+    const y = 1 - (j / (NT - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * j;
+    const R = 6.8 + (Math.random() - .5) * 1.8;
+    tBase.push(new THREE.Vector3(Math.cos(th) * r * R, y * R * .82, Math.sin(th) * r * R));
+    tPos.push(new THREE.Vector3());
+    topics.seed.setX(j, Math.random());
+  }
+  const NC = 9; const chosen = new Map();
+  for (let c = 0; c < NC; c++) chosen.set(Math.floor((c + .5) * NT / NC), c);
+  const topicMat = glowMaterial(.35); glowMats.push(topicMat);
+  const topicPts = new THREE.Points(topics.g, topicMat); topicPts.frustumCulled = false; scene.add(topicPts);
+  const PALE = new THREE.Color(.5, .57, .98), PINK = new THREE.Color(1.5, .32, .7);
+
+  /* ---------------- proposal crystal ---------------- */
+  const crystal = new THREE.Group(); scene.add(crystal);
+  const icoGeo = new THREE.IcosahedronGeometry(1, 0);
+  const fresnel = (rgb, base) => new THREE.ShaderMaterial({
+    uniforms: { uA: { value: 0 }, uC: { value: new THREE.Color(...rgb) }, uBase: { value: base } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uA, uBase; uniform vec3 uC; varying vec3 vN; varying vec3 vV;
+      void main(){ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.4); float a = (uBase + f) * uA; gl_FragColor = vec4(uC * a, a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+  });
+  const shellMat = fresnel([1.1, .22, .52], .06);
+  const shell = new THREE.Mesh(icoGeo, shellMat);
+  const edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(1.5, .5, .95), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(icoGeo), edgeMat);
+  const coreMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, .5, .95), transparent: true, opacity: 0 });
+  const inner = new THREE.Mesh(new THREE.OctahedronGeometry(.36, 0), coreMat);
+  crystal.add(shell, edges, inner);
+  const icoVerts = [];
+  { const pa = icoGeo.attributes.position; const seen = new Set();
+    for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i); const key = v.toArray().map(x => x.toFixed(3)).join(','); if (!seen.has(key)) { seen.add(key); icoVerts.push(v); } } }
+
+  /* ---------------- venn: our curiosity x mentor's expertise ---------------- */
+  const venn = new THREE.Group(); scene.add(venn);
+  const VR = 2.55, VX = 1.75;
+  const vennGeo = new THREE.SphereGeometry(VR, 64, 32);
+  const vA = new THREE.Mesh(vennGeo, fresnel([1.3, .3, .65], .06)); vA.position.x = -VX;
+  const vB = new THREE.Mesh(vennGeo, fresnel([.4, .65, 1.6], .06)); vB.position.x = VX;
+  const lensR = Math.sqrt(VR * VR - VX * VX);
+  const lensMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.6, 2.6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const lens = new THREE.Mesh(new THREE.TorusGeometry(lensR, .02, 10, 160), lensMat); lens.rotation.y = Math.PI / 2;
+  venn.add(vA, vB, lens);
+
+  /* ---------------- connection lines + travelling pulses ---------------- */
+  const K = 12, MAXL = 10 + 5 * K;
+  const lineGeo = new THREE.BufferGeometry();
+  const lPos = new THREE.BufferAttribute(new Float32Array(MAXL * 6), 3).setUsage(THREE.DynamicDrawUsage);
+  const lCol = new THREE.BufferAttribute(new Float32Array(MAXL * 6), 3).setUsage(THREE.DynamicDrawUsage);
+  const lAlp = new THREE.BufferAttribute(new Float32Array(MAXL * 2), 1).setUsage(THREE.DynamicDrawUsage);
+  lineGeo.setAttribute('position', lPos); lineGeo.setAttribute('aColor', lCol); lineGeo.setAttribute('aAlpha', lAlp);
+  const lineMat = new THREE.ShaderMaterial({
+    vertexShader: `attribute vec3 aColor; attribute float aAlpha; varying vec3 vC; varying float vA; void main(){ vC = aColor; vA = aAlpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `varying vec3 vC; varying float vA; void main(){ gl_FragColor = vec4(vC * vA, vA); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const lines = new THREE.LineSegments(lineGeo, lineMat); lines.frustumCulled = false; scene.add(lines);
+  const pulses = pointsGeo(MAXL);
+  for (let i = 0; i < MAXL; i++) pulses.seed.setX(i, Math.random());
+  const pulseMat = glowMaterial(0); glowMats.push(pulseMat);
+  const pulsePts = new THREE.Points(pulses.g, pulseMat); pulsePts.frustumCulled = false; scene.add(pulsePts);
+  const PAIRS = []; for (let i = 0; i < NM; i++) for (let j = i + 1; j < NM; j++) PAIRS.push([i, j]);
+
+  /* ---------------- post-processing ---------------- */
+  const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: renderer.capabilities.isWebGL2 ? 4 : 0 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 1.0, .12, .82);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  let useBloom = true;
+
+  /* ---------------- HTML labels ---------------- */
+  const L = {}; document.querySelectorAll('[data-lbl]').forEach(el => L[el.dataset.lbl] = el);
+  const pv = new THREE.Vector3();
+  let W = 1, H = 1;
+  function place(el, v, a){
+    if (!el) return;
+    if (a < .02) { if (el._a !== 0) { el.style.opacity = 0; el._a = 0; } return; }
+    pv.copy(v).project(camera);
+    if (pv.z > 1 || pv.z < -1) { el.style.opacity = 0; el._a = 0; return; }
+    const x = (pv.x * .5 + .5) * W, y = (-pv.y * .5 + .5) * H;
+    el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`;
+    el.style.opacity = a.toFixed(3); el._a = a;
+  }
+
+  /* ---------------- sizing ---------------- */
+  let shiftX = 0, shiftY = 0, distMul = 1, scatterX = 1;
+  function resize(){
+    W = innerWidth; H = innerHeight;
+    renderer.setPixelRatio(PR); renderer.setSize(W, H, false);
+    composer.setPixelRatio(PR); composer.setSize(W, H);
+    camera.aspect = W / H;
+    if (W > 1100) { shiftX = -.21 * W; shiftY = 0; }
+    else if (W > 760) { shiftX = -.16 * W; shiftY = 0; }
+    else { shiftX = 0; shiftY = .2 * H; }
+    camera.setViewOffset(W, H, shiftX, shiftY, W, H);
+    const asp = W / H;
+    distMul = asp < 1 ? Math.pow(1 / Math.max(asp, .45), .9) : 1;
+    scatterX = asp < 1 ? .55 : 1;
+    camera.updateProjectionMatrix();
+    const vh = renderer.getDrawingBufferSize(new THREE.Vector2()).y;
+    glowMats.forEach(m => m.uniforms.uVH.value = vh);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  /* ---------------- keyframes per slide (0..5) ---------------- */
+  const CAM = [[0, .6, 17.5], [0, .3, 10.8], [0, 1.4, 19.5], [0, 2.6, 14], [0, .4, 11.8], [0, 1.4, 11]];
+  const LOOK_Y = [0, 0, 0, -.2, 0, 0];
+  const camP = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  const pick = arr => p => kf(arr, p);
+  const W_teamLink = pick([0, 1, .12, .8, .3, 1]);
+  const W_visit    = pick([0, 0, 1, 0, 0, 0]);
+  const W_brain    = pick([0, 0, 0, 1, 0, 0]);
+  const W_cloud    = pick([.45, .28, 1, .85, .16, .3]);
+  const W_high     = pick([0, 0, 0, 1, 1, 1]);
+  const W_crystal  = pick([0, 0, 0, .42, 0, 1.25]);
+  const W_venn     = pick([0, 0, 0, 0, 1, 0]);
+  const W_label    = pick([0, 1, .9, .9, .55, .9]);
+  const W_bloom    = pick([1.1, 1.15, 1.1, 1.15, 1.0, 1.25]);
+  const W_khanhS2  = pick([1, 1, .8, 1, 1, 1]);
+  const W_spin     = pick([.18, .1, .06, .1, .04, .14]);
+
+  /* ---------------- loop ---------------- */
+  let pS = deck.p, last = performance.now(), t = reduce ? 12 : 0, raf = 0;
+  let mxS = 0, myS = 0, frames = 0, acc = 0, perfStage = 0;
+  const near = new Array(NT);
+  const order = Array.from({ length: NT }, (_, i) => i);
+
+  function frame(now){
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!reduce) t += dt;
+    pS = reduce ? deck.p : pS + (deck.p - pS) * (1 - Math.exp(-dt * 4.2));
+    const p = clamp(pS, 0, LAST);
+    const [si, sf] = seg(p);
+
+    /* camera */
+    mxS += ((deck.mx || 0) - mxS) * .04; myS += ((deck.my || 0) - myS) * .04;
+    const [a0, a1] = [CAM[si], CAM[si + 1]];
+    camP.set(a0[0] + (a1[0] - a0[0]) * sf, a0[1] + (a1[1] - a0[1]) * sf, (a0[2] + (a1[2] - a0[2]) * sf) * distMul);
+    const yaw = (reduce ? 0 : Math.sin(t * .07) * .22) + (coarse ? 0 : mxS * .16);
+    const pitch = coarse ? 0 : myS * .08;
+    camP.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    camP.y += pitch * camP.z;
+    camera.position.copy(camP);
+    look.set(0, LOOK_Y[si] + (LOOK_Y[si + 1] - LOOK_Y[si]) * sf, 0);
+    camera.lookAt(look);
+
+    /* sky + stars */
+    skyMat.uniforms.uTime.value = t;
+    skyMat.uniforms.uWarm.value = W_high(p);
+    starPts.rotation.y = t * .006; starPts.rotation.x = Math.sin(t * .02) * .05;
+    glowMats.forEach(m => m.uniforms.uTime.value = t);
+
+    /* team */
+    const kS = W_khanhS2(p);
+    TEAM.forEach((m, k) => {
+      stagePos(k, si, t, m.tmpA); stagePos(k, si + 1, t, m.tmpB);
+      m.pos.copy(m.tmpA).lerp(m.tmpB, sf);
+      m.obj.position.copy(m.pos);
+      const sc = (stays(k) ? kS : 1) * (1 + Math.sin(t * 2 + k) * .04);
+      m.obj.scale.setScalar(sc);
+      m.ring1.rotation.z = t * (.6 + k * .1); m.ring2.rotation.x = t * (.8 - k * .1);
+      halo.pos.setXYZ(k, m.pos.x, m.pos.y, m.pos.z);
+      halo.size.setX(k, 3.2 * sc);
+    });
+    halo.pos.needsUpdate = halo.size.needsUpdate = true;
+
+    /* crystal */
+    const cs = W_crystal(p);
+    crystal.visible = cs > .01;
+    crystal.scale.setScalar(Math.max(.001, cs));
+    crystal.rotation.set(t * .15, t * .22, 0);
+    inner.rotation.set(-t * .6, t * .4, 0);
+    const ca = clamp(cs / .9, 0, 1);
+    shellMat.uniforms.uA.value = ca * .75; edgeMat.opacity = ca; coreMat.opacity = ca;
+    crystal.updateMatrixWorld();
+
+    /* venn */
+    const va = W_venn(p);
+    venn.visible = va > .01;
+    vA.material.uniforms.uA.value = va * .55; vB.material.uniforms.uA.value = va * .55;
+    lensMat.opacity = va * (.65 + .35 * Math.sin(t * 3));
+    venn.rotation.y = Math.sin(t * .3) * .25;
+    venn.scale.setScalar(.85 + .15 * va);
+
+    /* research cloud */
+    const cloudA = W_cloud(p), high = W_high(p);
+    const rotY = t * .035;
+    const cosr = Math.cos(rotY), sinr = Math.sin(rotY);
+    for (let j = 0; j < NT; j++) {
+      const b = tBase[j];
+      const bx = b.x * cosr - b.z * sinr, bz = b.x * sinr + b.z * cosr;
+      const o = tPos[j].set(bx, b.y, bz);
+      const c = chosen.get(j);
+      let alpha = cloudA * (.6 + .4 * topics.seed.getX(j)), size = .3 + .14 * W_visit(p);
+      let cr = PALE.r, cg = PALE.g, cb = PALE.b;
+      if (c !== undefined) {
+        const tgt = (s, out) => {
+          if (s < 3) return out.set(bx, b.y, bz);
+          if (s === 3) return out.copy(icoVerts[c]).multiplyScalar(.42).add(tmp.set(bx, b.y, bz).multiplyScalar(.55));
+          if (s === 4) { const a = c / NC * Math.PI * 2 + t * .25; return out.set(Math.sin(t * .6 + c) * .22, Math.cos(a) * lensR * .62, Math.sin(a) * lensR * .62).applyAxisAngle(new THREE.Vector3(0, 1, 0), venn.rotation.y).multiplyScalar(venn.scale.x); }
+          return out.copy(icoVerts[c]).multiplyScalar(1.25).applyEuler(crystal.rotation);
+        };
+        const A = tgt(si, new THREE.Vector3()), B = tgt(si + 1, new THREE.Vector3());
+        o.copy(A).lerp(B, sf);
+        alpha = Math.max(alpha, high * 1.0);
+        size = .3 + high * .22;
+        cr += (PINK.r - cr) * high; cg += (PINK.g - cg) * high; cb += (PINK.b - cb) * high;
+      }
+      topics.pos.setXYZ(j, o.x, o.y, o.z);
+      topics.col.setXYZ(j, cr, cg, cb);
+      topics.alpha.setX(j, alpha);
+      topics.size.setX(j, size);
+    }
+    topics.pos.needsUpdate = topics.col.needsUpdate = topics.alpha.needsUpdate = topics.size.needsUpdate = true;
+
+    /* lines */
+    let n = 0;
+    const addLine = (ax, ay, az, bx, by, bz, ca, cb, alpha) => {
+      if (alpha < .01 || n >= MAXL) return;
+      lPos.setXYZ(n * 2, ax, ay, az); lPos.setXYZ(n * 2 + 1, bx, by, bz);
+      lCol.setXYZ(n * 2, ca.r, ca.g, ca.b); lCol.setXYZ(n * 2 + 1, cb.r, cb.g, cb.b);
+      lAlp.setX(n * 2, alpha); lAlp.setX(n * 2 + 1, alpha * .5);
+      const u = (t * .38 + pulses.seed.getX(n)) % 1;
+      pulses.pos.setXYZ(n, ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
+      pulses.col.setXYZ(n, (ca.r + cb.r) * .9, (ca.g + cb.g) * .9, (ca.b + cb.b) * .9);
+      pulses.alpha.setX(n, alpha * Math.sin(Math.PI * u) * 1.2);
+      pulses.size.setX(n, .22);
+      n++;
+    };
+    const tl = W_teamLink(p);
+    if (tl > .01) PAIRS.forEach(([i, j]) => { const A = TEAM[i].pos, B = TEAM[j].pos; addLine(A.x, A.y, A.z, B.x, B.y, B.z, TEAM[i].color, TEAM[j].color, tl * .75); });
+    const wv = W_visit(p), wb = W_brain(p);
+    if (wv + wb > .01) {
+      TEAM.forEach((m, k) => {
+        const w = (stays(k) ? 0 : wv) + wb;
+        if (w < .01) return;
+        for (let j = 0; j < NT; j++) near[j] = tPos[j].distanceToSquared(m.pos);
+        order.sort((x, y) => near[x] - near[y]);
+        for (let r = 0; r < K; r++) {
+          const q = tPos[order[r]];
+          addLine(m.pos.x, m.pos.y, m.pos.z, q.x, q.y, q.z, m.color, PALE, w * (1 - r / K) * .7);
+        }
+      });
+    }
+    lineGeo.setDrawRange(0, n * 2);
+    lPos.needsUpdate = lCol.needsUpdate = lAlp.needsUpdate = true;
+    pulses.g.setDrawRange(0, n);
+    pulses.pos.needsUpdate = pulses.col.needsUpdate = pulses.alpha.needsUpdate = pulses.size.needsUpdate = true;
+
+    /* labels */
+    const la = W_label(p);
+    const back = clamp((p - 4) * 1.5, 0, 1);
+    TEAM.forEach((m, k) => place(L['t' + k], tmp2.copy(m.pos).add(tmp.set(0, .72, 0)), la * (stays(k) ? 1 - .45 * W_visit(p) : 1) * (1 - .75 * back * clamp(-m.pos.z / 2.2, 0, 1))));
+    place(L.cloud, tmp2.set(0, 6.9, 0), W_visit(p) * .95);
+    place(L.curious, tmp2.set(0, 2.4, 0), W_brain(p) * .95);
+    place(L.vennA, tmp2.set(-VX, VR + .45, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), venn.rotation.y), va);
+    place(L.vennB, tmp2.set(VX, VR + .45, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), venn.rotation.y), va);
+    place(L.prop, tmp2.set(0, 2.15, 0), clamp((p - 4.2) / .8, 0, 1));
+
+    teamGroup.rotation.y = 0;
+    bloom.strength = W_bloom(p);
+
+    if (useBloom) composer.render(); else renderer.render(scene, camera);
+
+    /* adaptive quality for weak projector laptops */
+    frames++;
+    if (frames > 30 && frames <= 150) acc += dt;
+    if (frames === 150) {
+      const avg = acc / 120;
+      if (avg > .026 && perfStage === 0) {
+        perfStage = 1; PR = 1; root.classList.add('lite'); resize(); frames = 0; acc = 0;
+      } else if (avg > .034 && perfStage === 1) {
+        perfStage = 2; useBloom = false; renderer.toneMapping = THREE.NoToneMapping;
+      }
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  });
+  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; root.classList.remove('gl-on'); root.classList.add('no-gl'); });
+
+  raf = requestAnimationFrame(frame);
+  requestAnimationFrame(() => root.classList.add('gl-on'));
+}
+
+try { main(); }
+catch (err) { root.classList.add('no-gl'); console.warn('3D layer disabled:', err && err.message); }
+</script>
 </body>
 </html>
