@@ -4,29 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research 001</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
-/* Shared top bar. Pages live in the pages/ folder, one file per person. */
-:root{--bar:68px}
+/* Shared top bar. Pages live in the pages/ folder, one file per person.
+   The bar only adds the tabs and the page-to-page transitions;
+   it never changes what is inside anyone's page. */
+:root{--bar:48px;--ink:#eef0f7;--muted:#8d95ab;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;overflow:hidden}
-#bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;display:flex;justify-content:center;align-items:center;gap:6px;padding:0 12px;background:#fff;border-bottom:1px solid #e2e8f2;overflow-x:auto}
-#bar a{padding:9px 22px;border-radius:999px;font-weight:500;color:#5f6b80;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
-#bar a:hover{color:#1c2230}
-#bar a.on{background:var(--c);color:#fff}
-#bar a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-iframe{position:fixed;top:var(--bar);left:0;width:100%;height:calc(100% - var(--bar));border:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;overflow:hidden;background:#07080d;color:var(--ink)}
+
+/* ---------- top bar ---------- */
+#bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 16px;
+  background:rgba(9,10,16,.92);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+#bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;transform-origin:0 50%;transform:scaleX(var(--prog,.2));
+  background:linear-gradient(90deg,#2f7df6,#e5447f,#12a98a,#e08a00,#7a56e0);transition:transform .9s var(--ease)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.brand b{color:var(--ink);font-weight:600}
+.mark{width:14px;height:14px;border-radius:50%;flex:0 0 14px;background:conic-gradient(from var(--spin,0deg),#2f7df6,#e5447f,#12a98a,#e08a00,#7a56e0,#2f7df6);
+  -webkit-mask:radial-gradient(circle,transparent 3.5px,#000 4px);mask:radial-gradient(circle,transparent 3.5px,#000 4px);animation:spin 9s linear infinite}
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--spin:360deg}}
+.meta{justify-self:end;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.meta b{color:var(--ink)}
+
+#tabs{position:relative;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 24px)}
+#tabs::-webkit-scrollbar{display:none}
+#tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(120px 60px at var(--mx,50%) 50%,rgba(255,255,255,.10),transparent 70%)}
+#tabs:hover::before{opacity:1}
+.glide{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;will-change:transform,width;
+  background:var(--gc,#2f7df6);transition:background-color .45s var(--ease);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px -6px var(--gc,#2f7df6)}
+#tabs a{position:relative;z-index:1;display:flex;align-items:center;gap:7px;padding:7px 14px 7px 12px;border-radius:999px;font:600 13px/1 Inter,system-ui,sans-serif;
+  color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .3s var(--ease),transform .4s var(--ease);-webkit-tap-highlight-color:transparent}
+#tabs a i{font:600 9.5px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.06em;color:var(--c);opacity:.9;transition:color .3s}
+#tabs a:hover{color:var(--ink)}
+#tabs a.on{color:#fff}
+#tabs a.on i{color:rgba(255,255,255,.78)}
+#tabs a:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+
+/* ---------- page stage ---------- */
+#stage{position:fixed;top:var(--bar);left:0;right:0;bottom:0;overflow:hidden;perspective:1400px;background:#07080d}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;transform-origin:var(--ox,50%) 0;backface-visibility:hidden}
+#stage iframe.back{visibility:hidden}
+#fx{position:fixed;top:var(--bar);left:0;width:100%;height:calc(100% - var(--bar));z-index:5;pointer-events:none;display:none}
+
+@media (max-width:760px){
+  :root{--bar:46px}
+  #bar{grid-template-columns:1fr;padding:0 8px;justify-items:center}
+  .brand,.meta{display:none}
+  #tabs a{padding:7px 11px 7px 10px;font-size:12.5px}
+  #tabs a i{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mark{animation:none}
+  #bar::after{transition:none}
+}
 </style>
 </head>
 <body>
-<nav id="bar" aria-label="Team pages">
-  <a href="#shin" data-k="shin" style="--c:#2f7df6">Shin</a>
-  <a href="#khanh" data-k="khanh" style="--c:#e5447f">Khanh</a>
-  <a href="#aaron" data-k="aaron" style="--c:#12a98a">Aaron</a>
-  <a href="#wesley" data-k="wesley" style="--c:#e08a00">Wesley</a>
-  <a href="#nhung" data-k="nhung" style="--c:#7a56e0">Nhung</a>
-</nav>
-<iframe id="view" title="Team member page"></iframe>
+<header id="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><b>Research 001</b><span>CDSS 198</span></div>
+  <nav id="tabs" aria-label="Team pages">
+    <span class="glide" aria-hidden="true"></span>
+    <a href="#shin" data-k="shin" style="--c:#2f7df6"><i>01</i>Shin</a>
+    <a href="#khanh" data-k="khanh" style="--c:#e5447f"><i>02</i>Khanh</a>
+    <a href="#aaron" data-k="aaron" style="--c:#12a98a"><i>03</i>Aaron</a>
+    <a href="#wesley" data-k="wesley" style="--c:#e08a00"><i>04</i>Wesley</a>
+    <a href="#nhung" data-k="nhung" style="--c:#7a56e0"><i>05</i>Nhung</a>
+  </nav>
+  <div class="meta" aria-hidden="true">Part <b id="pos">01</b> / 05</div>
+</header>
+<div id="stage">
+  <iframe id="view" title="Team member page"></iframe>
+  <iframe class="back" title="Team member page" tabindex="-1" aria-hidden="true"></iframe>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 const PAGES = {
   shin: 'pages/shin.html',
@@ -36,11 +91,264 @@ const PAGES = {
   nhung: 'pages/nhung.html'
 };
 const DEFAULT = 'shin'; // page that opens first
-function route() {
-  const k = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : DEFAULT;
-  document.getElementById('view').src = PAGES[k];
-  document.querySelectorAll('#bar a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
+const NAMES = { shin: 'Shin', khanh: 'Khanh', aaron: 'Aaron', wesley: 'Wesley', nhung: 'Nhung' };
+const KEYS = Object.keys(PAGES);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tabs = document.getElementById('tabs');
+const links = [...tabs.querySelectorAll('a')];
+const glide = tabs.querySelector('.glide');
+const stage = document.getElementById('stage');
+let frames = [...stage.querySelectorAll('iframe')];   // [front, back]
+let current = null, token = 0, finishNow = null, viaPointer = false;
+
+/* ---------------- tab indicator: two springs, one per edge, so it stretches like liquid ---------------- */
+const sp = { l: { x: 0, v: 0, t: 0 }, r: { x: 0, v: 0, t: 0 } };
+let springRaf = 0, firstGlide = true;
+function placeGlide(k, instant){
+  const a = links.find(l => l.dataset.k === k); if (!a) return;
+  const L = a.offsetLeft, R = L + a.offsetWidth;
+  const right = R > sp.r.t;                       // moving right: right edge leads
+  sp.l.t = L; sp.r.t = R;
+  sp.l.k = right ? 170 : 520; sp.r.k = right ? 520 : 170;
+  glide.style.setProperty('--gc', getComputedStyle(a).getPropertyValue('--c'));
+  if (instant || firstGlide || reduce) { sp.l.x = L; sp.r.x = R; sp.l.v = sp.r.v = 0; firstGlide = false; drawGlide(); return; }
+  if (!springRaf) { let last = performance.now(); const step = now => {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now; let moving = false;
+    for (const e of [sp.l, sp.r]) {
+      const f = -e.k * (e.x - e.t) - 2 * Math.sqrt(e.k) * .82 * e.v;  // slightly under-damped
+      e.v += f * dt; e.x += e.v * dt;
+      if (Math.abs(e.x - e.t) > .2 || Math.abs(e.v) > .2) moving = true;
+    }
+    drawGlide();
+    springRaf = moving ? requestAnimationFrame(step) : 0;
+    if (!moving) { sp.l.x = sp.l.t; sp.r.x = sp.r.t; drawGlide(); }
+  }; springRaf = requestAnimationFrame(step); }
 }
+function drawGlide(){
+  const w = Math.max(sp.r.x - sp.l.x, 8);
+  glide.style.transform = `translateX(${sp.l.x.toFixed(2)}px)`;
+  glide.style.width = w.toFixed(2) + 'px';
+}
+tabs.addEventListener('pointermove', e => { const b = tabs.getBoundingClientRect(); tabs.style.setProperty('--mx', (e.clientX - b.left) + 'px'); });
+tabs.addEventListener('pointerdown', () => { viaPointer = true; });
+tabs.addEventListener('keydown', e => {
+  const i = links.indexOf(document.activeElement); if (i < 0) return;
+  const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? links.length - 1 : -1;
+  if (j < 0 || j >= links.length) return;
+  e.preventDefault(); links[j].focus();
+});
+addEventListener('resize', () => { if (current) placeGlide(current, true); sizeFx(); });
+
+function markTabs(k){
+  links.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  const n = KEYS.indexOf(k) + 1;
+  document.getElementById('pos').textContent = String(n).padStart(2, '0');
+  document.getElementById('bar').style.setProperty('--prog', n / KEYS.length);
+  placeGlide(k);
+  const a = links.find(l => l.dataset.k === k);
+  if (a && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: a.offsetLeft - (tabs.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+/* ---------------- routing (same hashes as before: #shin, #khanh, ...) ---------------- */
+function route(){
+  const h = location.hash.slice(1);
+  const k = PAGES[h] ? h : DEFAULT;
+  markTabs(k);
+  if (k === current) return;
+  const from = current; current = k;
+  if (from === null) { show(frames[0], k); return; }   // first load or a direct link: no transition
+  go(from, k);
+}
+/* Load a page into a frame without adding a browser-history entry,
+   so Back and Forward only ever move between tabs. */
+function nav(f, url){
+  f.dataset.page = url;
+  const w = f.contentWindow;
+  if (w && f.getAttribute('src')) { try { w.location.replace(new URL(url, location.href).href); return; } catch (_) {} }
+  f.src = url;
+}
+function show(f, k){
+  nav(f, PAGES[k]); f.title = NAMES[k] + "'s page";
+}
+function swapRoles(){
+  const [front, back] = frames;
+  front.className = 'back'; front.removeAttribute('id'); front.setAttribute('tabindex', '-1'); front.setAttribute('aria-hidden', 'true');
+  back.className = ''; back.id = 'view'; back.removeAttribute('tabindex'); back.removeAttribute('aria-hidden');
+  frames = [back, front];
+}
+function loaded(f, url){
+  return new Promise(res => {
+    const done = () => { clearTimeout(t); f.removeEventListener('load', on); res(); };
+    const on = () => { let p = ''; try { p = f.contentWindow.location.href; } catch (_) {} if (p.endsWith(url)) done(); };
+    const t = setTimeout(done, 5000);
+    f.addEventListener('load', on);
+  });
+}
+async function go(from, to){
+  if (finishNow) finishNow();
+  const my = ++token;
+  const [front, back] = frames;
+  const fancy = !reduce && from === 'shin' && to === 'khanh';
+  back.dataset.hold = fancy ? '1' : '';
+  const url = PAGES[to];
+  const ready = loaded(back, url);
+  show(back, to);
+  await ready;
+  if (my !== token) return;
+  // the incoming page sits in front; the outgoing page stays behind it until it is fully covered
+  front.style.zIndex = '1'; back.style.zIndex = '2';
+  if (fancy) back.style.clipPath = 'circle(0px at 0 0)'; else if (!reduce) back.style.opacity = '0';
+  back.classList.remove('back');
+  const pointer = viaPointer; viaPointer = false;
+  const end = () => {
+    finishNow = null;
+    for (const f of [front, back]) { f.style.cssText = ''; }
+    nav(front, 'about:blank');
+    swapRoles();
+    try { back.contentWindow.postMessage('site:enter', location.origin); } catch (_) {}
+    if (pointer) try { back.contentWindow.focus(); } catch (_) {}
+  };
+  if (fancy) portal(front, back, end, my); else crossfade(front, back, end);
+}
+
+/* ---------------- plain transition between any two pages ---------------- */
+function crossfade(front, back, end){
+  if (reduce) { back.style.opacity = '1'; end(); return; }
+  back.style.opacity = '0'; back.style.transform = 'scale(1.015)';
+  back.style.transition = 'opacity .42s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1)';
+  front.style.transition = 'opacity .42s ease, transform .6s cubic-bezier(.22,1,.36,1)';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    back.style.opacity = '1'; back.style.transform = 'none';
+    front.style.opacity = '.0'; front.style.transform = 'scale(.985)';
+  }));
+  const t = setTimeout(end, 620);
+  finishNow = () => { clearTimeout(t); end(); };
+}
+
+/* ---------------- Shin -> Khanh: liquid portal ----------------
+   The new page opens through an organic, breathing hole that grows out of the Khanh tab.
+   The hole's edge is a sum of travelling waves; the same function drives both the CSS
+   clip-path on the incoming page and the glowing rim drawn on the canvas, so the light
+   sits exactly on the cut. A hyperspace burst of streaks flies out of the tab, the old
+   page tilts back into depth, and a shock ring leads the way. */
+const fx = document.getElementById('fx'), g = fx.getContext('2d');
+let DPR = 1, FW = 0, FH = 0;
+function sizeFx(){
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  FW = innerWidth; FH = innerHeight - fx.getBoundingClientRect().top;
+  fx.width = Math.round(FW * DPR); fx.height = Math.round(FH * DPR);
+}
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const mix = (a, b, t) => a + (b - a) * t;
+const C1 = [47, 125, 246], C2 = [229, 68, 127], C3 = [122, 86, 224];
+const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const lerpC = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+
+function portal(front, back, end, my){
+  sizeFx(); fx.style.display = 'block';
+  const tab = links.find(l => l.dataset.k === 'khanh').getBoundingClientRect();
+  const sb = stage.getBoundingClientRect();
+  const ox = tab.left + tab.width / 2 - sb.left, oy = 0;          // portal starts under the Khanh tab
+  const R = Math.hypot(Math.max(ox, sb.width - ox), sb.height) * 1.08;
+  const D = 1750;                                                  // ms
+  const N = 120;                                                   // edge points
+  const waves = [[3, .9, 1.3], [5, .55, -1.9], [7, .35, 2.6], [11, .22, -3.4], [17, .12, 4.1]]
+    .map(([k, a, w]) => ({ k, a, w, p: Math.random() * 6.283 }));
+  const streaks = Array.from({ length: innerWidth < 760 ? 220 : 420 }, () => ({
+    th: Math.PI * (.02 + .96 * Math.random()),                    // fan downward from the bar
+    r0: Math.random() * 60, sp: .55 + Math.random() * 1.1,
+    w: .6 + Math.random() * 1.6, hue: Math.random(), delay: Math.random() * .18
+  }));
+  front.style.setProperty('--ox', ox + 'px'); back.style.setProperty('--ox', ox + 'px');
+  const t0 = performance.now(); let raf = 0, done = false;
+  const pts = new Array(N);
+
+  function edge(r, amp, time){
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2; let n = 0;
+      for (const v of waves) n += v.a * Math.sin(v.k * a + v.p + v.w * time);
+      const rr = Math.max(0, r * (1 + amp * n / 2.14));
+      pts[i] = [ox + Math.cos(a) * rr, oy + Math.sin(a) * rr];
+    }
+    return pts;
+  }
+  function frame(now){
+    if (done) return;
+    const t = clamp01((now - t0) / D), time = (now - t0) / 1000;
+    const open = easeInOut(clamp01((t - .16) / .8));               // portal radius 0..1
+    const amp = Math.sin(Math.PI * clamp01((t - .1) / .85)) * .2;   // wobble peaks mid-way, gone at the end
+    const r = open * R;
+    const P = edge(r, amp, time);
+
+    // incoming page: cut by the living edge, settling from a slight zoom
+    back.style.clipPath = r < 1 ? 'circle(0px at 0 0)' : 'polygon(' + P.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')';
+    back.style.transform = `scale(${mix(1.14, 1, easeOut(clamp01((t - .16) / .84))).toFixed(4)})`;
+    back.style.filter = `brightness(${mix(1.7, 1, easeOut(clamp01((t - .2) / .7))).toFixed(3)})`;
+
+    // outgoing page: tilts back into depth and dims
+    const fall = easeInOut(clamp01(t / .9));
+    front.style.transform = `translateZ(${(-260 * fall).toFixed(1)}px) rotateX(${(7 * fall).toFixed(2)}deg)`;
+    front.style.filter = `brightness(${mix(1, .35, fall).toFixed(3)}) saturate(${mix(1, .6, fall).toFixed(3)})`;
+    front.style.borderRadius = (22 * fall).toFixed(1) + 'px';
+
+    // light
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.clearRect(0, 0, FW, FH);
+    g.globalCompositeOperation = 'lighter';
+
+    // 1. charge glow at the tab
+    const charge = Math.sin(Math.PI * clamp01(t / .45));
+    if (charge > 0) {
+      const gr = g.createRadialGradient(ox, oy, 0, ox, oy, 180);
+      gr.addColorStop(0, rgba(C2, .55 * charge)); gr.addColorStop(1, rgba(C2, 0));
+      g.fillStyle = gr; g.fillRect(ox - 180, 0, 360, 180);
+    }
+    // 2. shock ring leading the portal
+    const sr = easeOut(clamp01(t / .6)) * R * 1.05, sa = (1 - clamp01(t / .6)) * .75;
+    if (sa > .01) { g.beginPath(); g.arc(ox, oy, sr, 0, Math.PI); g.lineWidth = 1.5; g.strokeStyle = rgba([255, 255, 255], sa); g.stroke(); }
+    // 3. hyperspace streaks
+    const burst = clamp01(t / .7);
+    for (const s of streaks) {
+      const u = clamp01((burst - s.delay) / (1 - s.delay)); if (u <= 0 || u >= 1) continue;
+      const d = s.r0 + Math.pow(u, 2.2) * R * 1.15 * s.sp, len = 18 + 260 * u * s.sp;
+      const cx = Math.cos(s.th), cy = Math.sin(s.th);
+      const c = s.hue < .5 ? lerpC(C1, C2, s.hue * 2) : lerpC(C2, C3, (s.hue - .5) * 2);
+      const a = Math.sin(Math.PI * u) * .8;
+      const gl = g.createLinearGradient(ox + cx * d, oy + cy * d, ox + cx * (d + len), oy + cy * (d + len));
+      gl.addColorStop(0, rgba(c, 0)); gl.addColorStop(1, rgba(c, a));
+      g.strokeStyle = gl; g.lineWidth = s.w;
+      g.beginPath(); g.moveTo(ox + cx * d, oy + cy * d); g.lineTo(ox + cx * (d + len), oy + cy * (d + len)); g.stroke();
+    }
+    // 4. the rim, split into three colours for a chromatic edge
+    const rimA = Math.sin(Math.PI * clamp01((t - .14) / .86));
+    if (r > 2 && rimA > .01) {
+      const path = off => { g.beginPath(); P.forEach((p, i) => { const dx = p[0] - ox, dy = p[1] - oy, m = Math.hypot(dx, dy) || 1;
+        const x = p[0] + dx / m * off, y = p[1] + dy / m * off; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); };
+      g.shadowBlur = 26; g.shadowColor = rgba(C2, .9 * rimA);
+      path(0); g.lineWidth = 3; g.strokeStyle = rgba([255, 226, 238], .95 * rimA); g.stroke();
+      g.shadowBlur = 0;
+      path(5); g.lineWidth = 2; g.strokeStyle = rgba(C1, .7 * rimA); g.stroke();
+      path(-5); g.lineWidth = 2; g.strokeStyle = rgba(C3, .7 * rimA); g.stroke();
+      // soft inner bloom just inside the cut
+      path(-26); g.lineWidth = 46; g.strokeStyle = rgba(C2, .10 * rimA); g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over';
+
+    if (t > .55 && !back._told) { back._told = true; try { back.contentWindow.postMessage('site:enter', location.origin); } catch (_) {} }
+    if (t >= 1) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function finish(){
+    if (done) return; done = true; cancelAnimationFrame(raf);
+    g.clearRect(0, 0, fx.width, fx.height); fx.style.display = 'none';
+    back._told = false; end();
+  }
+  finishNow = finish;
+  raf = requestAnimationFrame(frame);
+}
+
 addEventListener('hashchange', route);
 route();
 </script>
