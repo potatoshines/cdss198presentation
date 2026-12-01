@@ -2,85 +2,270 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shin | Research 001</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Part 1 of our CDSS 198 final presentation: what research is and why it matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<!-- Shared team deck look (same as Khanh's and Nhung's pages). Shin-only tweaks below. -->
+<link rel="stylesheet" href="research-deck.css">
 <style>
-/* Shin's page. Everything for this tab lives in this file, so edit freely. */
-:root{--accent:#2f7df6;--ink:#1c2230;--muted:#5f6b80;--bg:#ffffff;--bg2:#f3f6fb}
-*{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:48px clamp(20px,7vw,110px)}
-.slide:nth-child(even){background:var(--bg2)}
-.inner{width:100%;max-width:1100px;margin:0 auto}
-.two{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);align-items:center}
-h1{font-size:clamp(4rem,14vw,10rem);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--accent)}
-h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.08}
-.lede{margin-top:16px;color:var(--muted);font-size:1.1rem;max-width:44ch}
-blockquote{border-left:4px solid var(--accent);padding-left:20px;font-size:1.3rem;font-weight:500;line-height:1.45}
-ul{margin-top:24px;padding-left:20px;display:grid;gap:10px;color:var(--muted)}
-ul li::marker{color:var(--accent)}
-@media (max-width:760px){html{scroll-snap-type:y proximity}.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* =====================================================================
+   Shin's page (Part 1: What research is and why it matters).
+   Keys: ↓ / → / PageDown / Space = next slide, ↑ / ← / PageUp = back,
+         N = speaker notes.
+   The shared stylesheet is tuned for pink; everything here re-tints it blue.
+   ===================================================================== */
+:root{ --accent:#2f7df6; --accent-2:#8fbaff; --violet:#7a6cff; --soft:#d6e6ff }
+
+.spot{background:radial-gradient(600px circle at var(--mx) var(--my),rgba(47,125,246,.13),transparent 60%)}
+.dots button.on{box-shadow:0 0 0 5px rgba(47,125,246,.2),0 0 18px var(--accent)}
+#notes{border-color:rgba(47,125,246,.4)}
+.no-gl body{background:
+  radial-gradient(40vw 40vw at 78% 30%,rgba(47,125,246,.30),transparent 60%),
+  radial-gradient(35vw 35vw at 70% 75%,rgba(122,108,255,.22),transparent 60%),
+  radial-gradient(30vw 30vw at 92% 55%,rgba(18,169,138,.14),transparent 60%),var(--bg);background-attachment:fixed}
+
+/* hero */
+.title .grad{background-image:linear-gradient(100deg,var(--soft) 0%,var(--accent-2) 25%,var(--accent) 50%,var(--violet) 75%,var(--soft) 100%)}
+.title .grad-wrap::after{box-shadow:0 0 18px rgba(47,125,246,.75)}
+.hero .rail::after{display:none}                       /* Shin is first: nothing behind us yet */
+.rail li.now i{animation-name:beatBlue;box-shadow:0 0 0 4px rgba(47,125,246,.25),0 0 16px var(--c)}
+@keyframes beatBlue{0%,100%{box-shadow:0 0 0 4px rgba(47,125,246,.25),0 0 16px var(--c)}50%{box-shadow:0 0 0 9px rgba(47,125,246,0),0 0 22px var(--c)}}
+
+/* gradient words in split headings (the shared script paints them pink inline) */
+.slide:not(.plain) .split em .ch{
+  background:linear-gradient(90deg,var(--accent-2),var(--accent)) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+
+/* slide 3: five takeaways as a stacked list of glass rows */
+.flow.habits{gap:10px;margin-top:26px;max-width:540px}
+.habits .node{padding:12px 16px}
+.node .ic{background:rgba(47,125,246,.14);border-color:rgba(47,125,246,.42);color:var(--accent-2)}
+.habits .node p small{color:var(--accent-2);font-size:11px}
+
+/* slide 4: timeline in blue */
+.tl .fill{background:linear-gradient(180deg,var(--soft),var(--accent-2) 30%,var(--accent) 65%,var(--violet));box-shadow:0 0 14px rgba(47,125,246,.65)}
+.step::before{box-shadow:0 0 0 4px rgba(47,125,246,.18),0 0 16px var(--accent)}
+.tl .step{padding-bottom:16px}
+
+/* plain (high-contrast) slides in blue */
+.plain .kicker{color:#a9c8ff}
+.plain h2 em{color:var(--accent-2)}
+.plain .quote::after{background:var(--accent-2)}
+.plain .big3 span:nth-child(2){color:var(--soft)}
+.plain .big3 span:nth-child(3){color:#5b9bff}
+.plain .lede{color:#e7e9f3;font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:44ch}
+.next .arrow{background:var(--khanh);box-shadow:0 0 24px var(--khanh)}
+
+/* slide 2 holds three points plus a quote, so it runs a little tighter */
+.dense .copy{width:min(620px,50vw)}
+.dense h2{font-size:clamp(2.2rem,3.9vw,3.4rem)}
+.dense .quote{margin-top:22px;font-size:clamp(1.2rem,1.75vw,1.5rem);padding:20px 26px 20px 28px}
+.dense .pills{gap:10px}
+.dense .pill{font-size:clamp(1rem,1.2vw,1.12rem);padding:12px 16px}
+
+/* sub-points inside a takeaway row */
+.habits .node{align-items:flex-start}
+.habits .node .ic{margin-top:2px}
+.node ul.more{list-style:none;margin-top:6px;display:grid;gap:3px}
+.node ul.more li{position:relative;padding-left:14px;font-size:.88rem;color:var(--muted);line-height:1.4}
+.node ul.more li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:1.5px;background:var(--accent-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chips span{font:700 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;padding:5px 9px;border-radius:999px;color:#dbe8ff;
+  background:rgba(47,125,246,.16);border:1px solid rgba(47,125,246,.42)}
+
+/* key-takeaway slides: one quote, large */
+.say .copy{width:min(600px,44vw)}
+.say .quote{margin-top:26px;max-width:none;font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.38;font-weight:600;letter-spacing:-.01em;padding:28px 34px 28px 38px}
+.say .quote em{font-style:normal;color:var(--accent-2)}
+.say .next{margin-top:30px}
+
+@media (max-height:700px) and (min-width:761px){
+  .habits .node{padding:9px 14px}
+  .tl .step{padding-bottom:10px}
+}
+@media (max-width:760px){
+  /* phones: text fills most of the screen, so keep the 3D scene behind it quiet */
+  #labels{display:none}
+  .veil{background:linear-gradient(180deg,rgba(5,5,11,.1) 0%,rgba(5,5,11,.55) 22%,rgba(5,5,11,.86) 42%,rgba(5,5,11,.95) 100%)}
+  .dense .copy{width:100%}
+  .dense h2{font-size:clamp(1.9rem,8.4vw,2.4rem)}
+  .dense .quote{font-size:1.08rem;padding:14px 16px 14px 20px}
+  .dense .pill{font-size:.95rem;padding:10px 12px}
+  .habits .node{padding:10px 12px;gap:12px}
+  .habits .node p{font-size:.9rem}
+  .tl .step{padding-bottom:12px}
+  .tl .step p{font-size:.9rem}
+  .plain .lede{font-size:1.02rem}
+  .node ul.more li{font-size:.82rem}
+  .say .copy{width:100%}
+  .say .quote{font-size:1.2rem;padding:18px 18px 18px 22px}
+}
 </style>
 </head>
-<body>
+<body tabindex="-1">
 
-<section class="slide">
-  <div class="inner">
-    <h1>Shin</h1>
-    <p class="lede">Write one line about yourself and your role in the group.</p>
-  </div>
-</section>
+<!-- Story stages from the shared 3D scene, one per slide:
+     0 drifting team · 2 reaching into research · 3 sharing ideas (held for the quote) · 5 ideas take shape · 1 one team -->
+<canvas id="gl" data-scene-map="0,2,3,3,5,1" aria-hidden="true"></canvas>
+<div class="orbs" aria-hidden="true"><i style="--c:var(--shin)"></i><i style="--c:var(--khanh)"></i><i style="--c:var(--aaron)"></i><i style="--c:var(--wesley)"></i><i style="--c:var(--nhung)"></i></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true">
+  <div class="lbl" data-lbl="t0" style="--c:var(--shin)"><i></i>Shin</div>
+  <div class="lbl" data-lbl="t1" style="--c:var(--khanh)"><i></i>Khanh</div>
+  <div class="lbl" data-lbl="t2" style="--c:var(--aaron)"><i></i>Aaron</div>
+  <div class="lbl" data-lbl="t3" style="--c:var(--wesley)"><i></i>Wesley</div>
+  <div class="lbl" data-lbl="t4" style="--c:var(--nhung)"><i></i>Nhung</div>
+</div>
+<div class="bar" aria-hidden="true"></div>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How this class helped us form our group</h2>
-      <p class="lede">How did we go from strangers to a team?</p>
-    </div>
-    <div>
-      <blockquote>Replace this with a moment from the first weeks of class that stuck with you.</blockquote>
-      <ul>
-        <li>What in class brought us together?</li>
-        <li>What did each person bring to the group?</li>
+<nav class="dots" aria-label="Slides"></nav>
+<div class="count" aria-hidden="true"><b id="cnum">01</b> / <span id="ctot">06</span></div>
+<div class="hint" id="hint" aria-hidden="true"><span class="mouse"></span><span id="hintText">SCROLL OR PRESS ↓</span></div>
+
+<main id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide hero" data-title="Intro" aria-labelledby="hero-title"
+    data-notes="Hi, I'm Shin. I'll start us off with what research is, why it matters, what we learned about the research process, and what makes a good research experience.">
+    <div class="copy">
+      <svg class="num" viewBox="0 -40 500 400" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="numStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6e6ff"/><stop offset=".45" stop-color="#2f7df6"/><stop offset="1" stop-color="#7a6cff"/></linearGradient>
+          <linearGradient id="numFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7df6" stop-opacity=".18"/><stop offset="1" stop-color="#7a6cff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <text x="4" y="300">01</text>
+      </svg>
+      <span class="kicker rv" data-scramble>CDSS 198 · Part 1 of 5</span>
+      <h1 class="title" id="hero-title" aria-label="Why research matters">
+        <span class="ln" aria-hidden="true"><span style="--k:0">Why</span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:1" class="grad-wrap"><span class="grad">research</span></span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:2">matters.</span></span>
+      </h1>
+      <ul class="agenda">
+        <li class="glass rv" style="--d:.95s"><span>01</span>What research is</li>
+        <li class="glass rv" style="--d:1.05s"><span>02</span>What we learned</li>
+        <li class="glass rv" style="--d:1.15s"><span>03</span>Finding opportunities</li>
+        <li class="glass rv" style="--d:1.25s"><span>04</span>A good research experience</li>
       </ul>
+      <div class="railbox rv" style="--d:1.2s">
+        <small>Our presentation</small>
+        <ol class="rail" aria-label="Presentation order">
+          <li class="now" style="--c:var(--shin)" aria-current="step"><i></i><b>01 · NOW</b>Shin</li>
+          <li style="--c:var(--khanh)"><i></i><b>02</b>Khanh</li>
+          <li style="--c:var(--aaron)"><i></i><b>03</b>Aaron</li>
+          <li style="--c:var(--wesley)"><i></i><b>04</b>Wesley</li>
+          <li style="--c:var(--nhung)"><i></i><b>05</b>Nhung</li>
+        </ol>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How lecture topics taught us about research</h2>
-      <p class="lede">Pick one topic and explain what it changed for you.</p>
+  <!-- 2. What research is -->
+  <section class="slide plain dense" data-title="What research is"
+    data-notes="Research is the process of exploring questions, investigating problems, and discovering new knowledge. It drives innovation, advances what we know, and helps address real-world challenges. It also pushes us to think critically and stay curious. For many of us, research was something we'd been interested in but hadn't experienced firsthand, and this class encouraged us to explore whether it's something we want to pursue.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">01</span>
+      <span class="kicker rv" data-scramble>01 · Introduction</span>
+      <h2 class="split">What is research &amp; <em>why does it matter?</em></h2>
+      <div class="pills">
+        <div class="pill glass rv" style="--c:var(--accent-2);--d:.4s"><i></i>Research is the process of exploring questions, investigating problems, and discovering new knowledge.</div>
+        <div class="pill glass rv" style="--c:#c7b6ff;--d:.55s"><i></i>Research drives innovation, advances existing knowledge, and helps address real-world challenges.</div>
+        <div class="pill glass rv" style="--c:#7fe0c6;--d:.7s"><i></i>It encourages us to think critically, stay curious, and explore things we don't fully understand.</div>
+      </div>
+      <blockquote class="quote glass rv" style="--d:.9s">For many of us, research was something we had been interested in but hadn't gotten the chance to experience firsthand. This class encouraged us to explore whether research was something we wanted to pursue.</blockquote>
     </div>
-    <div>
-      <blockquote>Your favorite takeaway from lecture, in one sentence.</blockquote>
-      <ul>
-        <li>The topic and why it caught your attention</li>
-        <li>An example from our own project</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>Interesting perspectives</h2>
-      <p class="lede">Something you learned from a teammate, a reading, or a surprising source.</p>
+  <!-- 3. What we learned -->
+  <section class="slide" data-title="What we learned"
+    data-notes="Here's what we learned about the research process. Be curious: reach out to professors, even outside your classes, and go to office hours to talk about their research. Look for opportunities like Research 001, URAP, and Data Discovery, and actually apply. A strong question gives your work direction. Be persistent. And learn from others; guest speakers like Lukas showed us what research at Berkeley really looks like.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">02</span>
+      <span class="kicker rv" data-scramble>02 · The research process</span>
+      <h2 class="split">What <em>we learned.</em></h2>
+      <div class="flow habits">
+        <div class="node glass rv" style="--d:.35s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <div><p><small>Curiosity</small>Explore unfamiliar topics, ask questions, and don't be afraid to approach people with more experience.</p>
+            <ul class="more"><li>Reach out to professors and faculty, even outside of your own classes.</li><li>Attend office hours and start conversations about their research.</li></ul></div>
+        </div>
+        <div class="node glass rv" style="--d:.47s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
+          <div><p><small>Finding opportunities</small>Be aware of programs and resources available to undergraduate students, and take the initiative to explore and apply.</p>
+            <div class="chips"><span>Research 001</span><span>URAP</span><span>Data Discovery</span></div></div>
+        </div>
+        <div class="node glass rv" style="--d:.59s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <p><small>Asking good questions</small>A strong research question provides direction and purpose to an investigation.</p>
+        </div>
+        <div class="node glass rv" style="--d:.71s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
+          <p><small>Persistence</small>Research takes time, experimentation, and continuous refinement.</p>
+        </div>
+        <div class="node glass rv" style="--d:.83s">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <p><small>Learning from others</small>Guest speakers like Lukas gave us valuable perspectives on what conducting research at Berkeley actually looks like.</p>
+        </div>
+      </div>
     </div>
-    <div>
-      <blockquote>A perspective that changed your mind or surprised you.</blockquote>
-      <ul>
-        <li>Who or what it came from</li>
-        <li>Why it matters for doing research well</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
+  <!-- 4. Key takeaway: the research process -->
+  <section class="slide plain say" data-title="Where research begins"
+    data-notes="So the big takeaway: research doesn't begin when you join a lab or start a project. It begins with curiosity, asking questions, and taking the initiative to explore opportunities.">
+    <div class="copy">
+      <span class="kicker rv" data-scramble>Key takeaway</span>
+      <blockquote class="quote glass rv" style="--d:.3s">Research doesn't begin when you join a lab or start a project. It begins with <em>curiosity, asking questions, and taking the initiative</em> to explore opportunities.</blockquote>
+    </div>
+  </section>
+
+  <!-- 5. A good research experience -->
+  <section class="slide" data-title="Good research experience"
+    data-notes="What makes a good research experience? Take initiative: approach professors, go to office hours, and put yourself out there. Build mentorship with professors, researchers, and peers. Get hands-on experience by contributing to a project. And grow: build skills, gain confidence, and discover new interests along the way.">
+    <div class="copy">
+      <span class="ghost" aria-hidden="true">03</span>
+      <span class="kicker rv" data-scramble>03 · The experience</span>
+      <h2 class="split">What makes a <em>good research experience?</em></h2>
+      <div class="tl">
+        <div class="fill"></div>
+        <div class="step rv" style="--d:.4s"><h3><span>01</span>Taking initiative</h3><p>Actively seek out opportunities, approach professors, attend office hours, and put yourself out there.</p></div>
+        <div class="step rv" style="--d:.6s"><h3><span>02</span>Mentorship</h3><p>Build connections with professors, researchers, and peers who can guide you through the process.</p></div>
+        <div class="step rv" style="--d:.8s"><h3><span>03</span>Hands-on experience</h3><p>Get the opportunity to explore ideas, contribute to a project, and experience the research process firsthand.</p></div>
+        <div class="step rv" style="--d:1s"><h3><span>04</span>Personal growth</h3><p>Develop new skills, gain confidence, and discover interests along the way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Key takeaway + hand-off -->
+  <section class="slide plain say" data-title="Give it a try"
+    data-notes="Everyone gets something different out of research. As Lukas encouraged us in the lecture on the Value of Research, sometimes the best way to find out whether research is for you is simply to give it a try. Now I'll pass it to Khanh, who'll talk about how our team formed.">
+    <div class="copy">
+      <span class="kicker rv" data-scramble>Key takeaway</span>
+      <blockquote class="quote glass rv" style="--d:.3s">Everyone gets something different out of research. As Lukas encouraged us during the lecture on the Value of Research, sometimes the best way to find out whether research is for you is simply to <em>give it a try.</em></blockquote>
+      <a class="next glass rv" style="--d:.8s" href="../#khanh" target="_top"><span><small>Up next</small>Khanh</span><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+</main>
+
+<aside id="notes" aria-live="polite"><h4><span>Speaker notes</span><span>N to hide</span></h4><p id="notesText"></p></aside>
+
+<!-- deck logic (no 3D; always runs) -->
+<script src="research-deck.js"></script>
+<!-- 3D scene (Three.js r160 + bloom) -->
+<script src="research-scene.js"></script>
 </body>
 </html>

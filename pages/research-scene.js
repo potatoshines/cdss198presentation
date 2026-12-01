@@ -34,7 +34,13 @@ function main(){
   const smooth = f => f * f * (3 - 2 * f);
   const LAST = 5;
   const sceneEnd = Number(deck.sceneEnd);
+  /* optional: data-scene-map="0,2,3,5" picks which story stage each slide shows */
+  const sceneMap = (canvas.dataset.sceneMap || '').split(',').filter(s => s.trim() !== '').map(Number);
   function seg(p) {
+    if (sceneMap.length > 1) {
+      const i = Math.min(sceneMap.length - 2, Math.max(0, Math.floor(p)));
+      return [sceneMap[i], sceneMap[i + 1], smooth(clamp(p - i, 0, 1))];
+    }
     if (sceneEnd) return [0, sceneEnd, smooth(clamp(p, 0, 1))];
     const i = Math.min(LAST - 1, Math.floor(p));
     return [i, i + 1, smooth(clamp(p - i, 0, 1))];
