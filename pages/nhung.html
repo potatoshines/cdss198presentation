@@ -2,85 +2,112 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nhung | Research 001</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Part 5 of our CDSS 198 final presentation: suggestions and closing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="stylesheet" href="research-deck.css">
 <style>
-/* Nhung's page. Everything for this tab lives in this file, so edit freely. */
-:root{--accent:#7a56e0;--ink:#1c2230;--muted:#5f6b80;--bg:#ffffff;--bg2:#f3f6fb}
-*{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:48px clamp(20px,7vw,110px)}
-.slide:nth-child(even){background:var(--bg2)}
-.inner{width:100%;max-width:1100px;margin:0 auto}
-.two{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);align-items:center}
-h1{font-size:clamp(4rem,14vw,10rem);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--accent)}
-h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.08}
-.lede{margin-top:16px;color:var(--muted);font-size:1.1rem;max-width:44ch}
-blockquote{border-left:4px solid var(--accent);padding-left:20px;font-size:1.3rem;font-weight:500;line-height:1.45}
-ul{margin-top:24px;padding-left:20px;display:grid;gap:10px;color:var(--muted)}
-ul li::marker{color:var(--accent)}
-@media (max-width:760px){html{scroll-snap-type:y proximity}.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root { --accent: #7a56e0; --accent-2: #c7aeff; }
+.plain .kicker, .plain h2 em, .plain .big3 span:nth-child(3) { color: var(--accent-2); }
+.plain .big3 { font-size: clamp(2.15rem, 4.4vw, 4.2rem); }
+@media (max-width: 760px) {
+  .plain .big3 { font-size: clamp(1.75rem, 8vw, 3.1rem); }
+}
+.thanks { margin-top: 22px; color: var(--accent-2); font-weight: 700; font-size: 1.2rem; }
+.hero .title .grad {
+  background-image: linear-gradient(100deg, #e5d8ff, var(--accent-2) 25%, var(--accent) 50%, var(--violet) 75%, #e5d8ff);
+}
+.hero .rail::after {
+  width: 80%;
+  background: linear-gradient(90deg, var(--shin), var(--khanh), var(--aaron), var(--wesley), var(--nhung));
+  box-shadow: 0 0 10px var(--nhung);
+}
 </style>
 </head>
-<body>
+<body tabindex="-1">
 
-<section class="slide">
-  <div class="inner">
-    <h1>Nhung</h1>
-    <p class="lede">Write one line about yourself and your role in the group.</p>
-  </div>
-</section>
+<canvas id="gl" data-scene-end="5" aria-hidden="true"></canvas>
+<div class="orbs" aria-hidden="true"><i style="--c:var(--shin)"></i><i style="--c:var(--khanh)"></i><i style="--c:var(--aaron)"></i><i style="--c:var(--wesley)"></i><i style="--c:var(--nhung)"></i></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true">
+  <div class="lbl" data-lbl="t0" style="--c:var(--shin)"><i></i>Shin</div>
+  <div class="lbl" data-lbl="t1" style="--c:var(--khanh)"><i></i>Khanh</div>
+  <div class="lbl" data-lbl="t2" style="--c:var(--aaron)"><i></i>Aaron</div>
+  <div class="lbl" data-lbl="t3" style="--c:var(--wesley)"><i></i>Wesley</div>
+  <div class="lbl" data-lbl="t4" style="--c:var(--nhung)"><i></i>Nhung</div>
+</div>
+<div class="bar" aria-hidden="true"></div>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How this class helped us form our group</h2>
-      <p class="lede">How did we go from strangers to a team?</p>
-    </div>
-    <div>
-      <blockquote>Replace this with a moment from the first weeks of class that stuck with you.</blockquote>
-      <ul>
-        <li>What in class brought us together?</li>
-        <li>What did each person bring to the group?</li>
+<nav class="dots" aria-label="Slides"></nav>
+<div class="count" aria-hidden="true"><b id="cnum">01</b> / <span id="ctot">02</span></div>
+<div class="hint" id="hint" aria-hidden="true"><span class="mouse"></span><span id="hintText">SCROLL OR PRESS ↓</span></div>
+
+<main id="deck">
+  <section class="slide hero" data-title="Suggestions" aria-labelledby="suggestions-title"
+    data-notes="For future seminars, we suggest more hands-on research activities, such as brainstorming ideas and writing proposals. We would also like more opportunities to connect with researchers and find the right mentors.">
+    <div class="copy">
+      <svg class="num" viewBox="0 -40 500 400" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="numStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5d8ff"/><stop offset=".45" stop-color="#7a56e0"/><stop offset="1" stop-color="#8b6cff"/></linearGradient>
+          <linearGradient id="numFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a56e0" stop-opacity=".16"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <text x="4" y="300">05</text>
+      </svg>
+      <span class="kicker rv" data-scramble>CDSS 198 · Part 5 of 5</span>
+      <h1 class="title" id="suggestions-title" aria-label="Suggestions for future seminars">
+        <span class="ln" aria-hidden="true"><span style="--k:0">Suggestions</span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:1" class="grad-wrap"><span class="grad">for future</span></span></span>
+        <span class="ln" aria-hidden="true"><span style="--k:2">seminars</span></span>
+      </h1>
+      <ul class="agenda">
+        <li class="glass rv" style="--d:.95s"><span>01</span>Brainstorm research ideas</li>
+        <li class="glass rv" style="--d:1.05s"><span>02</span>Practice writing proposals</li>
+        <li class="glass rv" style="--d:1.15s"><span>03</span>Connect with researchers</li>
+        <li class="glass rv" style="--d:1.25s"><span>04</span>Find the right mentors</li>
       </ul>
+      <div class="railbox rv" style="--d:1.2s">
+        <small>Our presentation</small>
+        <ol class="rail" aria-label="Presentation order">
+          <li style="--c:var(--shin)"><i></i><b>01</b>Shin</li>
+          <li style="--c:var(--khanh)"><i></i><b>02</b>Khanh</li>
+          <li style="--c:var(--aaron)"><i></i><b>03</b>Aaron</li>
+          <li style="--c:var(--wesley)"><i></i><b>04</b>Wesley</li>
+          <li class="now" style="--c:var(--nhung)" aria-current="step"><i></i><b>05 · NOW</b>Nhung</li>
+        </ol>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>How lecture topics taught us about research</h2>
-      <p class="lede">Pick one topic and explain what it changed for you.</p>
+  <section class="slide plain" data-title="Closing" aria-labelledby="closing-title"
+    data-notes="Overall, this class helped us learn about research, connect with each other, and turn our ideas into a real research opportunity. We hope future transfer students will have the same experience. Thank you for listening!">
+    <div class="copy">
+      <h3 class="kicker rv" id="closing-title" data-scramble>Closing</h3>
+      <p class="big3"><span class="rv" style="--d:.2s">We learned.</span><span class="rv" style="--d:.45s">We connected.</span><span class="rv" style="--d:.7s">Research began.</span></p>
+      <p class="lede rv" style="--d:.85s">We hope future transfer students will have the same chance to turn their ideas into a real research opportunity.</p>
+      <p class="thanks rv" style="--d:1s">Thank you for listening!</p>
     </div>
-    <div>
-      <blockquote>Your favorite takeaway from lecture, in one sentence.</blockquote>
-      <ul>
-        <li>The topic and why it caught your attention</li>
-        <li>An example from our own project</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<section class="slide">
-  <div class="inner two">
-    <div>
-      <h2>Interesting perspectives</h2>
-      <p class="lede">Something you learned from a teammate, a reading, or a surprising source.</p>
-    </div>
-    <div>
-      <blockquote>A perspective that changed your mind or surprised you.</blockquote>
-      <ul>
-        <li>Who or what it came from</li>
-        <li>Why it matters for doing research well</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<aside id="notes" aria-live="polite"><h4><span>Speaker notes</span><span>N to hide</span></h4><p id="notesText"></p></aside>
 
+<!-- ===================== deck logic (no 3D; always runs) ===================== -->
+<script src="research-deck.js"></script>
+
+<!-- ===================== 3D scene (Three.js r160 + bloom) ===================== -->
+<script src="research-scene.js"></script>
 </body>
 </html>

@@ -188,7 +188,7 @@ async function go(from, to){
   if (finishNow) finishNow();
   const my = ++token;
   const [front, back] = frames;
-  const fancy = !reduce && from === 'shin' && to === 'khanh';
+  const fancy = !reduce && ((from === 'shin' && to === 'khanh') || to === 'nhung');
   back.dataset.hold = fancy ? '1' : '';
   const url = PAGES[to];
   const ready = loaded(back, url);
@@ -208,7 +208,7 @@ async function go(from, to){
     try { back.contentWindow.postMessage('site:enter', location.origin); } catch (_) {}
     if (pointer) try { back.contentWindow.focus(); } catch (_) {}
   };
-  if (fancy) portal(front, back, end, my); else crossfade(front, back, end);
+  if (fancy) portal(front, back, end, my, to); else crossfade(front, back, end);
 }
 
 /* ---------------- plain transition between any two pages ---------------- */
@@ -225,8 +225,8 @@ function crossfade(front, back, end){
   finishNow = () => { clearTimeout(t); end(); };
 }
 
-/* ---------------- Shin -> Khanh: liquid portal ----------------
-   The new page opens through an organic, breathing hole that grows out of the Khanh tab.
+/* ---------------- Liquid portal between presentation tabs ----------------
+   The new page opens through an organic, breathing hole that grows out of the destination tab.
    The hole's edge is a sum of travelling waves; the same function drives both the CSS
    clip-path on the incoming page and the glowing rim drawn on the canvas, so the light
    sits exactly on the cut. A hyperspace burst of streaks flies out of the tab, the old
@@ -246,11 +246,11 @@ const C1 = [47, 125, 246], C2 = [229, 68, 127], C3 = [122, 86, 224];
 const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const lerpC = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
-function portal(front, back, end, my){
+function portal(front, back, end, my, to){
   sizeFx(); fx.style.display = 'block';
-  const tab = links.find(l => l.dataset.k === 'khanh').getBoundingClientRect();
+  const tab = links.find(l => l.dataset.k === to).getBoundingClientRect();
   const sb = stage.getBoundingClientRect();
-  const ox = tab.left + tab.width / 2 - sb.left, oy = 0;          // portal starts under the Khanh tab
+  const ox = tab.left + tab.width / 2 - sb.left, oy = 0;          // portal starts under the destination tab
   const R = Math.hypot(Math.max(ox, sb.width - ox), sb.height) * 1.08;
   const D = 1750;                                                  // ms
   const N = 120;                                                   // edge points
